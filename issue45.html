@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>45. Software Version Mismatch</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>45. Software Version Mismatch</h1>
+  <h2>Cause</h2>
+  <p>Manual upgrade/downgrade without Orchestrator sync</p>
+  <h2>Solution</h2>
+  <p>Upgrade/downgrade appliance via Orchestrator to match supported version</p>
+  <h2>Step-by-Step Troubleshooting: Software Version Mismatch</h2>
+  <pre>
+Step 1: Identify Version Mismatch
+•	In Unity Orchestrator: 
+o	Go to Appliances → Software Version
+o	Check if the appliance version is flagged as incompatible or unsupported
+•	From CLI: 
+show version
+Step 2: Review Orchestrator Compatibility Matrix
+•	Confirm which appliance versions are supported by the current Orchestrator version
+•	Refer to Silver Peak’s official documentation or release notes
+Step 3: Validate Appliance Connectivity
+•	Ensure the appliance is online and reachable by Orchestrator
+•	Check: 
+o	DNS and gateway settings
+o	Required ports (TCP 443, UDP 1194)
+Step 4: Plan Upgrade/Downgrade Path
+•	Determine whether the appliance needs: 
+o	An upgrade to a newer version
+o	A downgrade to match Orchestrator
+•	Ensure intermediate versions are supported if a multi-step upgrade is required
+Step 5: Perform Version Sync via Orchestrator
+•	In Orchestrator: 
+o	Go to Maintenance → Software Updates
+o	Select the correct image version
+o	Apply the update to the affected appliance(s)
+Step 6: Monitor Update Process
+•	Watch for: 
+o	Image transfer completion
+o	Appliance reboot
+o	Post-update health check
+Step 7: Validate Post-Update Compatibility
+•	Confirm: 
+o	Appliance is now listed as “Compatible” in Orchestrator
+o	Configuration sync is successful
+o	Tunnels, routing, and Boost are functioning
+Step 8: Document and Archive
+•	Record: 
+o	Previous and current software versions
+o	Update timestamps
+o	Any issues encountered
+•	Archive firmware image and logs for audit
+  </pre>
+</div>
+</body>
+</html>

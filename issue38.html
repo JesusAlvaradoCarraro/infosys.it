@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>38. Backup/restore fails</title>
+<style>
+body {font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} 
+.card {max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} 
+a.back {display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} 
+pre {background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} 
+h1 {color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>38. Backup/restore fails</h1>
+  <h2>Cause</h2>
+  <p>Corrupt file or insufficient space</p>
+  <h2>Solution</h2>
+  <p>Check backup integrity and FTP space</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify the Failure Type
+•	In Unity Orchestrator or CLI, check logs for: 
+o	Backup upload errors
+o	Restore process interruptions
+o	File corruption messages
+Step 2: Verify Backup File Integrity
+•	Confirm the backup file: 
+o	Has the correct format (.tar.gz or .zip)
+o	Matches expected size
+o	Is not corrupted (use checksum if available)
+•	If corrupted: 
+o	Recreate the backup from a healthy appliance
+Step 3: Check Available Disk Space
+•	On the CLI appliance: 
+show system storage
+Show more lines:
+•	Ensure there is enough space for: 
+o	Backup file upload
+o	Temporary restore files
+•	If space is low: 
+o	Delete old backups/logs
+o	Reboot appliance to clear temp files
+Step 4: Validate FTP/SFTP Server Configuration
+•	Confirm: 
+o	Server IP/hostname is reachable
+o	Correct credentials are used
+o	Write permissions are granted
+•	Test connection from Orchestrator or CLI: 
+test ftp-server <server-ip>
+Step 5: Retry Backup or Restore Operation
+•	In Orchestrator: 
+o	Go to Maintenance → Backup/Restore
+o	Select appropriate appliance
+o	Retry the operation with verified file and sufficient space
+Step 6: Monitor Operation Logs
+•	Watch for: 
+o	Transfer completion
+o	Restore success confirmation
+o	Appliance reboot (if applicable)
+Step 7: Validate Post-Restore Configuration
+•	After restore: 
+o	Confirm appliance is online
+o	Check tunnel status
+o	Verify routing and Boost settings
+•	Run the next: 
+show configuration
+Step 8: Document and Archive
+•	Record: 
+o	Backup/restore timestamps
+o	File names and sizes
+o	Any issues encountered
+•	Store verified backup files securely
+  </pre>
+</div>
+</body>
+</html>

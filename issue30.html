@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>30. Incorrect overlay</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body><div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>30. Incorrect overlay</h1>
+  <h2>Cause</h2>
+  <p>Wrong app classification or policy</p>
+  <h2>Solution</h2>
+  <p>Correct overlay policies and app mappings</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Misrouted or Misclassified Traffic
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Flows or Applications.
+•	Look for: 
+o	Traffic using unexpected paths
+o	Applications not receiving intended prioritization or optimization
+•	Note the application name, source/destination, and current overlay used.
+Step 2: Review Application Classification
+•	Go to Configuration > Deployment > Application Classification.
+•	Confirm: 
+o	The application is correctly identified
+o	It is mapped to the correct category (e.g., real-time, bulk, business-critical)
+•	If misclassified: 
+o	Update the signature or custom definition
+o	Save and apply changes
+Step 3: Inspect Business Intent Overlays (BIOs)
+•	Navigate to Configuration > Deployment > BIOs.
+•	Review: 
+o	Overlay policies assigned to the application category
+o	Preferred paths, failover behavior, and QoS settings
+•	Ensure the overlay aligns with the performance and security requirements of the application.
+Step 4: Validate Tunnel and Path Control Settings
+•	Go to Configuration > Deployment > Tunnel Policies and Path Control Settings.
+•	Confirm: 
+o	Tunnels are allowed between relevant appliances
+o	Path scoring and selection logic supports the overlay’s intent
+o	No exceptions are overriding the overlay behavior
+Step 5: Test and Monitor Traffic Behavior
+•	Generate traffic for the affected application.
+•	Use Monitor > Flows to confirm: 
+o	The traffic is now using the correct overlay
+o	Performance metrics (latency, jitter, loss) are within expected ranges
+Step 6: Document and Audit
+•	Record the overlay and classification changes in your network change log.
+•	Periodically audit: 
+o	Application mappings
+o	Overlay configurations
+o	Traffic path behavior
+  </pre>
+</div></body>
+</html>

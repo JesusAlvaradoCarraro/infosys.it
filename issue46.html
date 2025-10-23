@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>46. Duplex / Speed Mismatch – Poor performance, high latency, packet loss</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>46. Duplex / Speed Mismatch – Poor performance, high latency, packet loss</h1>
+  <h2>Cause</h2>
+  <p>Interface speed/duplex settings on the Silver Peak appliance and the connected switch/router are not aligned</p>
+  <h2>Solution</h2>
+  <p>Ensure both ends are set to auto-negotiation or manually match speed/duplex settings</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Symptoms
+•	Monitor for: 
+o	High latency
+o	Packet loss
+o	Interface errors (CRC, collisions)
+•	Use Orchestrator or CLI: 
+show interface statistics
+
+Step 2: Check Interface Settings on Silver Peak Appliance
+•	From CLI: 
+show interface <interface-name>
+•	Look for: 
+o	Speed (e.g., 1000 Mbps)
+o	Duplex (Full/Half)
+o	Auto-negotiation status
+
+Step 3: Check Interface Settings on Connected Device
+•	On the switch/router: 
+o	Use CLI or management interface to inspect: 
+	Speed and duplex settings
+	Auto-negotiation status
+•	Ensure settings match the Silver Peak appliance
+
+Step 4: Align Speed/Duplex Settings
+•	Preferred method: Set both ends to auto-negotiation
+•	If manual configuration is required: 
+o	Match speed and duplex exactly on both sides (e.g., 1000 Mbps Full Duplex)
+
+Step 5: Apply and Save Changes
+•	On Silver Peak appliance: 
+configure terminal
+interface <interface-name>
+speed <value>
+duplex <full|half>
+•	On switch/router: apply matching settings via CLI or GUI
+
+Step 6: Reboot or Reinitialize Interface (if needed)
+•	Restart interface or appliance to apply changes cleanly
+•	Monitor link status: 
+show interface status
+
+Step 7: Monitor Post-Change Performance
+•	Check for: 
+o	Reduced latency
+o	No packet loss
+o	Stable link with no errors
+•	Use Orchestrator’s real-time monitoring tools
+
+Step 8: Document Configuration
+•	Record: 
+o	Interface settings on both ends
+o	Any changes made
+o	Performance improvements observed
+  </pre>
+</div>
+</body>
+</html>

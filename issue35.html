@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>35. WAN bandwidth misused</title>
+<style>
+body {font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} 
+.card {max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} 
+a.back {display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} 
+pre {background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} 
+h1 {color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>35. WAN bandwidth misused</h1>
+  <h2>Cause</h2>
+  <p>Wrong configuration in interface deployment</p>
+  <h2>Solution</h2>
+  <p>Set correct bandwidth in Orchestrator</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Symptoms of Bandwidth Misuse
+•	Use Unity Orchestrator to monitor: 
+o	Link saturation
+o	Unexpected traffic spikes
+o	Poor application performance despite available bandwidth
+Step 2: Verify Interface Configuration
+•	Go to Configuration → Networking → Interfaces in Orchestrator.
+•	Check: 
+o	WAN interface type (e.g., MPLS, Internet)
+o	Assigned bandwidth values (upstream/downstream)
+o	Duplex and speed settings
+Step 3: Compare Configured vs. Actual Bandwidth
+•	Validate configured bandwidth against: 
+o	ISP-provided specs
+o	Speed test results (can be run from EdgeConnect CLI or external tools)
+•	If mismatch is found, note the correct values.
+Step 4: Update Bandwidth Settings in Orchestrator
+•	Navigate to the affected appliance’s WAN interface.
+•	Set correct upstream and downstream bandwidth values.
+•	Save and apply changes.
+Step 5: Recalculate Path Metrics
+•	After updating bandwidth: 
+o	Orchestrator recalculates path scores used by Dynamic Path Control (DPC)
+o	This affects traffic steering decisions
+Step 6: Monitor Post-Change Behavior
+•	Use Real-Time Monitoring to observe: 
+o	Link utilization
+o	Path selection
+o	Application performance
+•	Confirm that traffic is now balanced and prioritized correctly.
+Step 7: Audit QoS and Shaping Policies
+•	Ensure QoS policies align with updated bandwidth.
+•	Adjust shaping rules if necessary to prevent overuse or underuse.
+Step 8: Document and Validate
+•	Record the change in your network documentation.
+•	Validate with users or application owners that performance has improved.
+  </pre>
+</div>
+</body>
+</html>

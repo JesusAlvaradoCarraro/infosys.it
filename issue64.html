@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>64. HA Orchestrator Sync Issues</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+    .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+    pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+    h1{color:#0b5cff}
+  </style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>64. HA Orchestrator Sync Issues</h1>
+  <h2>Cause</h2>
+  <p>Improper HA setup, version mismatch</p>
+  <h2>Solution</h2>
+  <p>Validate HA configuration, monitor sync status, consult support</p>
+  <h2>Step-by-Step Troubleshooting</h2>
+  <pre>
+Step 1: Confirm HA Deployment Type
+•	EdgeHA (simplified, direct WAN)
+•	Traditional HA (WAN-side switches, more routing)
+
+Step 2: Verify Orchestrator HA Configuration
+•	Orchestrator GUI → Administration → High Availability
+•	Check primary/secondary IPs, sync status, role assignment
+
+Step 3: Check Version Compatibility
+•	Both Orchestrators must run same ECOS & Orchestrator version
+
+Step 4: Validate Network Connectivity
+•	Ping/traceroute between nodes
+•	Ensure HA sync ports not blocked
+
+Step 5: Monitor Sync Logs
+•	Monitoring → Logs → HA Logs
+•	Look for sync failures, authentication errors, timeouts
+
+Step 6: Test Failover
+•	Disconnect primary Orchestrator
+•	Confirm secondary takes over
+•	Check appliance reconnection and policy integrity
+
+Step 7: Reconfigure HA (if needed)
+•	Remove HA and re-add pairing with correct IPs, roles, credentials
+
+Step 8: Consult Aruba TAC
+•	If unresolved, collect logs/screenshots, open support case
+
+Step 9: Document and Audit
+•	Record HA configuration, sync history, manual failover tests
+•	Use Audit Logs
+  </pre>
+</div>
+</body>
+</html>
+
+

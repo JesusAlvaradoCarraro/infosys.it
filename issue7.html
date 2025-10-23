@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7. Tunnel excluded by policy</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;color:#0f1724;padding:20px}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>7. Tunnel excluded by policy</h1>
+  <h2>Cause</h2>
+  <p>Tunnel listed in policy exceptions</p>
+  <h2>Solution</h2>
+  <p>Review and adjust policy and implementation exceptions</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify the Affected Tunnel
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Tunnels.
+•	Locate the tunnel that is not forming or excluded.
+•	Note the source and destination appliances and their regions.
+Step 2: Review Tunnel Policy Configuration
+•	Go to Configuration > Deployment > Tunnel Policies.
+•	Locate the policy applied to the affected appliances or regions.
+•	Check for explicit exclusions: 
+o	Appliance-to-appliance
+o	Region-to-region
+o	Interface or label-based exclusions
+Step 3: Inspect Policy Exceptions
+•	Within the tunnel policy, look for the Exceptions section.
+•	Identify if the tunnel in question is listed as excluded.
+•	Confirm whether the exclusion is: 
+o	Intentional (e.g., for security or routing reasons)
+o	Accidental (e.g., misconfigured or outdated)
+Step 4: Validate Business Intent
+•	Before making changes, confirm with network design documentation or stakeholders whether the tunnel should be allowed.
+•	If the tunnel is required for connectivity, proceed to adjust the policy.
+Step 5: Modify Tunnel Policy
+•	Remove or adjust the exception rule that blocks the tunnel.
+•	Ensure the policy now permits tunnel formation between the relevant appliances.
+•	Save and apply the updated policy.
+Step 6: Restart Tunnel Negotiation
+•	Go to Configuration > Deployment > Appliances.
+•	Select the affected appliances and restart tunnel negotiation.
+•	Or use CLI: 
+Type the next command in the CLI:
+tunnel restart
+Step 7: Verify Tunnel Formation
+•	Return to Monitor > Tunnels.
+•	Confirm the tunnel is now Established.
+•	Check performance metrics to ensure healthy operation.
+Step 8: Document and Audit
+•	Record the policy change in your network change log.
+•	Periodically audit tunnel policies and exceptions to prevent future misconfigurations.
+•	Consider implementing policy templates for consistent deployment across regions.
+  </pre>
+</div>
+</body>
+</html>

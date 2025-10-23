@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>24. Unoptimized traffic</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body><div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>24. Unoptimized traffic</h1>
+  <h2>Cause</h2>
+  <p>Asymmetry or EdgeConnect bypass</p>
+  <h2>Solution</h2>
+  <p>Ensure routes pass through EdgeConnect</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Unoptimized Traffic
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Flows.
+•	Look for traffic that: 
+o	Bypasses EdgeConnect
+o	Does not use tunnels
+o	Shows degraded performance or asymmetry
+•	Note the source/destination, application type, and current path.
+Step 2: Check Routing Tables
+•	On the affected endpoint or appliance, run: 
+show ip route
+Show more lines
+•	Confirm whether traffic is being routed through EdgeConnect or directly to the WAN.
+•	Look for default gateway misconfigurations or missing static routes.
+Step 3: Review EdgeConnect LAN Interface Configuration
+•	Go to Configuration > Deployment > Appliances > Interfaces.
+•	Verify: 
+o	LAN interface IP and subnet
+o	Reachability from local devices
+o	Correct gateway settings on connected endpoints
+Step 4: Validate Tunnel and Overlay Policies
+•	Navigate to Configuration > Deployment > Tunnel Policies and Business Intent Overlays (BIOs).
+•	Ensure: 
+o	The traffic type is included in an overlay
+o	The overlay is configured to route through EdgeConnect
+o	No exceptions are causing bypass
+Step 5: Inspect Path Control Settings
+•	Go to Configuration > Deployment > Path Control Settings.
+•	Confirm that: 
+o	Link scoring is accurate
+o	Failover behavior is not forcing traffic off EdgeConnect
+o	Thresholds are appropriate for the traffic type
+Step 6: Adjust Endpoint Gateway or Routing
+•	On the endpoint (e.g., server, workstation): 
+o	Set the default gateway to the EdgeConnect LAN IP
+o	Or add a static route for the destination subnet via EdgeConnect Example (Linux):
+sudo ip route add <destination subnet> via <EdgeConnect LAN IP>
+Step 7: Test and Validate
+•	Use ping, traceroute, and flow monitoring to confirm traffic now passes through EdgeConnect.
+•	Check for: 
+o	Improved performance
+o	Symmetric routing
+o	Tunnel usage
+Step 8: Document and Monitor
+•	Record the routing change and justification in your network change log.
+•	Set up alerts for traffic bypass or tunnel avoidance.
+•	Periodically audit: 
+o	Routing tables
+o	Overlay policies
+o	Gateway configurations
+  </pre>
+</div></body>
+</html>

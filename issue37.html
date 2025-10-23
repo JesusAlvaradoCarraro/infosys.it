@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>37. Software update failure</title>
+<style>
+body {font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} 
+.card {max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} 
+a.back {display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} 
+pre {background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} 
+h1 {color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>37. Software update failure</h1>
+  <h2>Cause</h2>
+  <p>Incompatible image or low disk space</p>
+  <h2>Solution</h2>
+  <p>Validate firmware, free space, follow update procedure</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify the Update Failure Symptoms
+•	Check Unity Orchestrator or CLI logs for: 
+o	Error messages during update
+o	Image verification failures
+o	Disk space warnings
+Step 2: Validate the Firmware Image
+•	Confirm the image is: 
+o	Compatible with the EdgeConnect model
+o	Signed and verified by Silver Peak
+o	Not corrupted (check hash if available)
+Step 3: Check Available Disk Space
+•	From CLI, run: 
+show system storage
+Show more lines:
+•	Ensure there is enough space for: 
+o	Image upload
+o	Temporary files during installation
+•	If space is low: 
+o	Delete old logs or unused images
+o	Reboot appliance to clear temp files
+Step 4: Review Current Software Version
+•	In Orchestrator or CLI: 
+show version
+Show more lines:
+•	Confirm the current version and compare with the target version for compatibility.
+Step 5: Follow the Official Update Procedure
+•	In Orchestrator: 
+o	Go to Maintenance → Software Updates
+o	Upload the verified image
+o	Select the appliance(s) to update
+o	Schedule or apply the update immediately
+Step 6: Monitor Update Progress
+•	Watch for: 
+o	Successful image transfer
+o	Reboot status
+o	Post-update health checks
+Step 7: Validate Post-Update Functionality
+•	Confirm: 
+o	Appliance is online
+o	Tunnels are up
+o	Routing and Boost are functioning
+•	Run the next: 
+show system status
+Show more lines:
+Step 8: Document and Archive
+•	Record: 
+o	Firmware version
+o	Update date/time
+o	Any issues encountered
+•	Archive the image and logs for audit purposes
+  </pre>
+</div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31. Routing issues</title>
+<style>
+body {font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} 
+.card {max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} 
+a.back {display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} 
+pre {background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} 
+h1 {color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>31. Routing issues</h1>
+  <h2>Cause</h2>
+  <p>Missing or conflicting routes/metrics</p>
+  <h2>Solution</h2>
+  <p>Review route tables, adjust metrics and redistribution</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Routing Symptoms
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Routes or Monitor > Flows.
+•	Look for: 
+o	Unreachable subnets
+o	Routing loops
+o	Unexpected next-hops
+o	Asymmetric paths
+Step 2: Review Routing Tables
+•	On affected appliances, run the next: 
+show ip route
+Show more lines:
+•	Check for: 
+o	Missing routes
+o	Conflicting entries
+o	Incorrect administrative distances or metrics
+Step 3: Validate Static Routes
+•	Go to Configuration > Deployment > Appliances > Routing.
+•	Review static routes: 
+o	Ensure correct destination subnet, next-hop IP, and interface
+o	Remove or correct any overlapping or conflicting routes
+Step 4: Check Dynamic Routing Protocols
+•	Navigate to Configuration > Deployment > Routing Protocols.
+•	For OSPF/BGP, verify: 
+o	Neighbor relationships are established
+o	Networks are properly advertised
+o	Route redistribution is configured correctly
+•	Use CLI: 
+show ospf neighbor
+show bgp summary
+show ip route ospf
+show ip route bgp
+Step 5: Adjust Route Metrics and Priorities
+•	Ensure consistent metric values across appliances: 
+o	OSPF: Cost
+o	BGP: Local preference, AS path, MED
+•	Align administrative distances to prioritize preferred routes.
+Step 6: Validate Redistribution Rules
+•	If using route redistribution (e.g., static into OSPF/BGP): 
+o	Confirm rules are correctly defined
+o	Avoid route leaks or unintended advertisements
+o	Use route maps or filters to control redistribution scope
+Step 7: Test Routing Behavior
+•	Use ping and traceroute to test reachability and path correctness.
+•	Confirm traffic follows the intended route and returns symmetrically.
+Step 8: Monitor and Audit
+•	Set up alerts for routing changes or failures.
+•	Periodically audit: 
+o	Routing tables
+o	Protocol configurations
+o	Redistribution policies
+Step 9: Document Changes
+•	Record all routing adjustments in your network change log.
+•	Include: 
+o	Devices affected
+o	Protocols involved
+o	Justification and verification steps
+  </pre>
+</div>
+</body>
+</html>

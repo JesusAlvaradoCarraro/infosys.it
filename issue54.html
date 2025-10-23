@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>54. Application not showing up in Orchestrator – Appliance fails to display application</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+<a class="back" href="index.html">← Back to Index</a>
+<h1>54. Application not showing up in Orchestrator – Appliance fails to display application</h1>
+<h2>Cause</h2>
+<p>Incorrect or missing Orchestrator IP/DNS configuration; Connectivity issues (firewall blocking TCP 443 or 22); License not yet applied or appliance not activated</p>
+<h2>Solution</h2>
+<p>Verify Orchestrator IP or FQDN in appliance setup; Ensure ports 443 (HTTPS) & 22 (SSH) are open; Run show orchestrator connectivity on appliance; Re-register with orchestrator connect</p>
+<h2>Step-by-Step Troubleshooting Process</h2>
+<pre>
+🧩 Step-by-Step Troubleshooting: Application Not Showing Up in Orchestrator
+Step 1: Confirm Application Visibility
+•	In Unity Orchestrator: 
+o	Check Application Visibility Dashboard
+o	Confirm if the appliance is listed and reporting flows
+Step 2: Verify Appliance Registration
+•	From CLI: 
+show orchestrator connectivity
+Show more lines
+•	Confirm: 
+o	Appliance is connected
+o	Orchestrator IP/FQDN is correct
+o	Status is “Connected”
+Step 3: Check Orchestrator IP/DNS Configuration
+•	Run the next in the command line: 
+show orchestrator
+show dns
+Show more lines
+•	Confirm: 
+o	Orchestrator IP or FQDN is correctly set
+o	DNS resolution works
+Step 4: Test Connectivity to Orchestrator
+•	From CLI: 
+ping &lt;orchestrator-ip&gt;
+ping &lt;orchestrator-FQDN&gt;
+Show more lines
+•	If unreachable: 
+o	Check gateway and routing
+o	Validate DNS settings
+Step 5: Verify Firewall Rules
+•	Ensure the following ports are open: 
+o	TCP 443 – HTTPS communication with Orchestrator
+o	TCP 22 – SSH (used for diagnostics and some sync operations)
+•	Confirm outbound traffic is allowed from appliance
+Step 6: Re-register Appliance with Orchestrator
+•	From CLI: 
+orchestrator connect &lt;orchestrator-ip-or-FQDN&gt;
+Show more lines
+•	Monitor for successful registration
+Step 7: Confirm License and Activation
+•	In Orchestrator: 
+o	Go to Administration → Licensing
+•	Ensure: 
+o	Appliance is licensed
+o	Activation is complete
+Step 8: Validate Application Identification
+•	Check: 
+o	DPI (Deep Packet Inspection) is enabled
+o	Application signatures are up to date
+•	From CLI: 
+show app-ident status
+Show more lines
+Step 9: Monitor Logs
+•	Review: 
+show log orchestrator
+show log app-ident
+Show more lines
+•	Look for sync errors, registration failures, or DPI issues
+Step 10: Document Configuration
+•	Record: 
+o	Orchestrator IP/FQDN
+o	DNS and firewall settings
+o	Registration and license status
+</pre>
+</div>
+</body>
+</html>
+
+
+

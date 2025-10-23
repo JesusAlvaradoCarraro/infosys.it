@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>68. Flow Template Misinterpretation</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+<a class="back" href="index.html">← Back to Index</a>
+<h1>68. Flow Template Misinterpretation</h1>
+<h2>Cause</h2>
+<p>Misconfigured Flow Mappings</p>
+<h2>Solution</h2>
+<p>Use Aruba’s Flow Mapping Guide, Configure Enterprise IDs Properly</p>
+<h2>Step-by-Step Troubleshooting</h2>
+<pre>
+Step 1: Identify Traffic Classification Issues
+•	Orchestrator → Monitoring → Flows or NMS
+•	Check misclassified apps, overlays, QoS policies
+
+Step 2: Access Flow Template Configuration
+•	Configuration → Templates → Flow Template
+•	Review flow mappings and Enterprise IDs
+
+Step 3: Reference Aruba’s Flow Mapping Guide
+•	Identify correct mappings: Enterprise Field IDs, Application Groups, DSCP, First Packet IQ
+
+Step 4: Configure Enterprise IDs in NMS
+•	NMS → Administration → Flow Configuration → Flow Falcon View Editor
+•	Assign correct names to unconfigured Field IDs
+
+Step 5: Validate Flow Export Settings
+•	EdgeConnect appliances: Flow Export enabled, correct destination IP/port
+•	CLI: show flow export
+
+Step 6: Test Flow Visibility
+•	Rerun reports to confirm correct classification: apps, overlays, zones, top talkers
+
+Step 7: Use Application Groups and BIOs
+•	Configuration → Overlays
+•	Bundle related apps and assign overlays using DPI, DSCP, ACLs
+
+Step 8: Document and Monitor
+•	Record flow template mappings, Enterprise IDs, application groups
+•	Set alerts for misclassified traffic or missing flow data
+</pre>
+</div>
+</body>
+</html>
+

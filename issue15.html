@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>15. Poor internet routing decision</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>15. Poor internet routing decision</h1>
+  <h2>Cause</h2>
+  <p>Incorrect link assessment</p>
+  <h2>Solution</h2>
+  <p>Define policy based on link quality and traffic type</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Affected Traffic
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Flows or Applications.
+•	Locate traffic that is experiencing high latency, jitter, or packet loss.
+•	Note the application type, source/destination, and current path (e.g., Internet vs. MPLS).
+Step 2: Review Path Selection History
+•	Go to Monitor > Path Control.
+•	Check which WAN link was selected for the affected traffic.
+•	Review link quality metrics (latency, loss, jitter) at the time of decision.
+•	Determine if the link selection was based on outdated or inaccurate metrics.
+Step 3: Validate Link Assessment Settings
+•	Navigate to Configuration > Deployment > Path Control Settings.
+•	Review: 
+o	Measurement intervals
+o	Thresholds for failover
+o	Link scoring algorithms
+•	Ensure settings are tuned to reflect real-world performance expectations.
+Step 4: Review Business Intent Overlays (BIOs)
+•	Go to Configuration > Deployment > Business Intent Overlays.
+•	Check the overlay assigned to the affected traffic.
+•	Validate: 
+o	Preferred path (e.g., MPLS for VoIP, Internet for web)
+o	Failover behavior
+o	Application classification
+Step 5: Adjust Overlay Policy
+•	If the routing decision was suboptimal: 
+o	Modify the BIO to prioritize the better-performing link for that traffic type.
+o	Example: Set MPLS as preferred for latency-sensitive apps like VoIP or video conferencing.
+•	Save and apply the updated policy.
+Step 6: Monitor Link Quality
+•	Go to Monitor > Interfaces > Link Quality.
+•	Enable continuous monitoring for: 
+o	Latency
+o	Jitter
+o	Packet loss
+•	Set up alerts for degradation beyond acceptable thresholds.
+Step 7: Test Policy Effectiveness
+•	Generate traffic for the affected application.
+•	Use Monitor > Flows to confirm the new path is being used.
+•	Validate performance improvements.
+Step 8: Document and Audit
+•	Record the policy change and justification in your network change log.
+•	Periodically audit: 
+o	BIO configurations
+o	Link quality metrics
+o	Routing decisions
+  </pre>
+</div>
+</body>
+</html>

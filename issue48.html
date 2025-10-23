@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>48. VLAN Tagging Misconfiguration – No traffic flow, appliance unreachable</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>48. VLAN Tagging Misconfiguration – No traffic flow, appliance unreachable</h1>
+  <h2>Cause</h2>
+  <p>Incorrect VLAN tagging on WAN/LAN interfaces</p>
+  <h2>Solution</h2>
+  <p>Verify VLAN configuration on both Silver Peak and switch/router interfaces</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Symptoms
+•	Appliance unreachable via Orchestrator or CLI
+•	No traffic flow through WAN/LAN interfaces
+•	Tunnel or routing failures
+
+Step 2: Access Local Console (if remote access fails)
+•	Connect via console cable or out-of-band management
+•	Log in to appliance CLI to begin diagnostics
+
+Step 3: Check Interface VLAN Configuration on Silver Peak
+•	Run the next in the command line: 
+show interface <interface-name>
+Show more lines
+•	Confirm: 
+o	VLAN ID is correctly assigned
+o	Interface mode (tagged/untagged) matches switch/router
+
+Step 4: Verify Switch/Router Port Configuration
+•	On the connected device: 
+o	Check if the port is set to trunk or access
+o	Confirm allowed VLANs on trunk ports
+o	Ensure native VLAN matches untagged traffic expectations
+
+Step 5: Align VLAN Tagging
+•	If Silver Peak interface is tagged: 
+o	Switch port must be trunk with matching VLAN allowed
+•	If Silver Peak interface is untagged: 
+o	Switch port must be access port in the same VLAN
+
+Step 6: Apply Correct VLAN Settings
+•	On Silver Peak appliance: 
+configure terminal
+interface <interface-name>
+vlan <vlan-id>
+Show more lines
+•	On switch/router: 
+o	Set port mode and VLAN membership accordingly
+
+Step 7: Restart Interface or Appliance
+•	Restart interface to apply changes: 
+interface restart <interface-name>
+Show more lines
+•	Or reboot appliance if needed
+
+Step 8: Test Connectivity
+•	Ping gateway or Orchestrator from appliance
+•	Check tunnel status and traffic flow
+
+Step 9: Monitor Logs
+•	Review: 
+show log interface
+Show more lines
+•	Look for VLAN mismatch or tagging errors
+
+Step 10: Document Configuration
+•	Record: 
+o	VLAN IDs and port modes
+o	Interface settings on both ends
+o	Any changes made
+  </pre>
+</div>
+</body>
+</html>

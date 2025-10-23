@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6. Mass tunnel outage</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;color:#0f1724;padding:20px}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>6. Mass tunnel outage</h1>
+  <h2>Cause</h2>
+  <p>ISP failure or automated changes</p>
+  <h2>Solution</h2>
+  <p>Check logs, CPU, traffic, and identify root cause</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Confirm Scope of Outage
+•	Log into Silver Peak Orchestrator.
+•	Go to Monitor > Tunnels.
+•	Identify how many tunnels are down and which appliances/sites are affected.
+•	Check if the outage is localized (single region or ISP) or widespread.
+Step 2: Check System Logs
+•	Navigate to Monitor > Events or Appliance > Logs.
+•	Filter logs by severity and timestamp around the outage.
+•	Look for: 
+o	Interface flaps
+o	Routing changes
+o	Tunnel teardown events
+o	Configuration pushes or automated updates
+Step 3: Review CPU and Resource Usage
+•	Go to Monitor > Appliances > System Health.
+•	Check CPU, memory, and disk usage on affected appliances.
+•	High CPU usage may indicate: 
+o	Routing loops
+o	Excessive tunnel renegotiations
+o	DDoS or traffic spikes
+Step 4: Analyze Traffic Patterns
+•	Use Monitor > Flows or Applications to inspect traffic before and during the outage.
+•	Look for: 
+o	Sudden traffic surges
+o	Unusual destinations
+o	Protocol anomalies
+Step 5: Validate WAN Link Status
+•	Go to Monitor > Interfaces.
+•	Check WAN interfaces for: 
+o	Down status
+o	High error rates
+o	Link flaps
+•	If multiple sites use the same ISP, this could indicate a provider-level issue.
+Step 6: Check for Automated Changes
+•	Go to Configuration > Audit Logs.
+•	Review recent changes: 
+o	Policy updates
+o	Firmware upgrades
+o	Orchestrator pushes
+•	Confirm whether any automated scripts or scheduled tasks made changes that could impact tunnels.
+Step 7: Isolate and Test
+•	Select one affected appliance and: 
+o	Ping its WAN gateway.
+o	Traceroute to remote peer IPs.
+o	Try manual tunnel restart: 
+Type the next command line:
+tunnel restart
+•	If successful, repeat for other appliances.
+Step 8: Engage ISP (if needed)
+•	If WAN links are down or unstable: 
+o	Contact the ISP with link logs and timestamps.
+o	Request diagnostics or confirmation of outages.
+Step 9: Restore and Monitor
+•	Once the root cause is identified and resolved: 
+o	Re-establish tunnels manually if needed.
+o	Monitor tunnel health under Monitor > Tunnels.
+o	Set up alerts for tunnel status and CPU spikes.
+Step 10: Document and Prevent
+•	Record the incident in your network operations log.
+•	If caused by automation: 
+o	Review and refine change control policies.
+o	Implement pre-checks before automated pushes.
+•	Consider redundant WAN links or failover paths for critical sites.
+  </pre>
+</div>
+</body>
+</html>

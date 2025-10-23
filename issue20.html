@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>20. Misprioritized routes</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>20. Misprioritized routes</h1>
+  <h2>Cause</h2>
+  <p>Inconsistent device settings</p>
+  <h2>Solution</h2>
+  <p>Align routing priorities and enable local route advertisements</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Routing Anomalies
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Routes or Monitor > Flows.
+•	Look for: 
+o	Traffic taking suboptimal paths
+o	Routes with unexpected next-hops
+o	Asymmetric routing or looping
+Step 2: Review Routing Tables
+•	On affected appliances, run: 
+show ip route
+
+Show more lines:
+•	Compare routing tables across devices to identify inconsistencies.
+•	Pay attention to: 
+o	Administrative distance
+o	Metric values
+o	Route origin (static, OSPF, BGP)
+Step 3: Check Route Advertisement Settings
+•	Go to Configuration > Deployment > Routing Protocols.
+•	For OSPF/BGP, verify: 
+o	Network statements include all relevant subnets.
+o	Redistribution rules are correctly configured.
+o	Route filtering is not unintentionally blocking needed routes.
+Step 4: Align Routing Priorities
+•	Standardize routing behavior across appliances: 
+o	Ensure consistent administrative distances for static vs. dynamic routes.
+o	Adjust metrics to reflect preferred paths.
+o	Use route maps or policies to enforce priority.
+Step 5: Enable Local Route Advertisements
+•	On appliances with directly connected subnets: 
+o	Ensure they are advertised via OSPF/BGP.
+o	Confirm interface settings allow route propagation.
+o	Use: 
+show ip ospf interface
+show ip bgp advertised-routes
+Step 6: Test Routing Behavior
+•	Use traceroute and ping from multiple endpoints.
+•	Confirm traffic follows the intended path.
+•	Validate failover behavior if primary routes are unavailable.
+Step 7: Monitor and Audit
+•	Set up routing change alerts under Monitor > Alerts.
+•	Periodically audit: 
+o	Routing tables
+o	Protocol configurations
+o	Route advertisements
+Step 8: Document Changes
+•	Record all adjustments in your network change log.
+•	Include: 
+o	Devices affected
+o	Routing protocols involved
+o	Justification for priority changes
+  </pre>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3. Tunnel blocked by exception</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;color:#0f1724;padding:20px}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>3. Tunnel blocked by exception</h1>
+  <h2>Cause</h2>
+  <p>Incorrect tunnel exception definition</p>
+  <h2>Solution</h2>
+  <p>Check and adjust the tunnel exceptions list</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify the Blocked Tunnel
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Tunnels.
+•	Look for tunnels showing Blocked or Not Established status.
+•	Note the source and destination appliances involved.
+Step 2: Review Tunnel Exceptions
+•	Go to Configuration > Deployment > Tunnel Exceptions.
+•	Locate the exception list for the affected appliances or regions.
+•	Check if there’s a rule explicitly blocking the tunnel between the source and destination.
+Step 3: Validate Exception Logic
+•	Confirm whether the exception is: 
+o	Blocking tunnels between specific IP addresses
+o	Blocking tunnels between regions
+o	Blocking based on interface types or labels
+•	Look for overlapping or conflicting rules that might unintentionally block the tunnel.
+Step 4: Adjust or Remove Incorrect Exceptions
+•	If the tunnel should be allowed: 
+o	Remove the blocking exception.
+o	Or modify the rule to allow the tunnel between the specific appliances or regions.
+•	Save and apply the changes.
+Step 5: Force Tunnel Re-evaluation
+•	Go to Configuration > Deployment > Appliances.
+•	Select the affected appliances and restart the tunnel negotiation (or reboot if needed).
+•	Alternatively, use CLI on the appliance: 
+
+Type in the Cli appliance:
+
+tunnel restart
+Step 6: Verify Tunnel Status
+•	Return to Monitor > Tunnels.
+•	Confirm the tunnel is now Established.
+•	Check latency, packet loss, and throughput to ensure healthy operation.
+Step 7: Document and Audit
+•	Record the change in your network change log.
+•	Periodically audit the Tunnel Exceptions list to avoid future misconfigurations.
+•	Consider implementing naming conventions or comments in exception rules for clarity.
+  </pre>
+</div>
+</body>
+</html>

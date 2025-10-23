@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>60. Latency & Jitter</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+    .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+    pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+    h1{color:#0b5cff}
+  </style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>60. Latency & Jitter</h1>
+  <h2>Cause</h2>
+  <p>Suboptimal path selection, congestion, underlay instability</p>
+  <h2>Solution</h2>
+  <p>Use Business Intent Overlays, enable WAN optimization, monitor link quality</p>
+  <h2>Step-by-Step Troubleshooting: Latency & Jitter in SD-WAN</h2>
+  <pre>
+Step 1: Identify Affected Applications
+•	Use Unity Orchestrator: 
+o	Go to Monitoring → Application Performance
+o	Filter for real-time apps (e.g., VoIP, video conferencing)
+o	Note latency and jitter metrics
+
+Step 2: Check Link Quality
+•	In Orchestrator: 
+o	Navigate to Monitoring → Link Health
+o	Review: 
+	Latency (ms)
+	Jitter (ms)
+	Packet loss (%)
+•	Identify unstable or congested links
+
+Step 3: Enable and Tune Business Intent Overlays (BIOs)
+•	BIOs allow traffic to be routed based on business priorities and real-time link conditions [thenetworkdna.com]
+•	In Orchestrator: 
+o	Go to Configuration → Overlays & Security → Business Intent Overlays
+o	Assign real-time apps to overlays with: 
+	Preferred low-latency paths
+	Redundant underlay options (e.g., MPLS + Internet)
+	Role-based link selection (Primary, Secondary, Backup)
+
+Step 4: Enable WAN Optimization Features
+•	Activate: 
+o	Forward Error Correction (FEC) – helps recover lost packets [ctctechnologies.com]
+o	Jitter buffering – smooths out packet delivery
+o	TCP acceleration – improves throughput for sensitive flows
+•	In Orchestrator: 
+o	Go to Configuration → Boost Policies
+
+Step 5: Adjust Path Quality Thresholds
+•	Set thresholds for latency, jitter, and loss to trigger path switching
+•	In Orchestrator: 
+o	Go to Configuration → Path Quality Profiles
+o	Define acceptable performance limits for each application class
+
+Step 6: Monitor Real-Time Routing Decisions
+•	Use Live View or Path Visualization to see how traffic is being routed
+•	Confirm that real-time apps are using optimal paths
+
+Step 7: Review Underlay Stability
+•	Check for: 
+o	ISP congestion
+o	Routing inconsistencies
+o	MTU mismatches
+•	Run the next commands in CLI: 
+show route
+show interface statistics
+
+Step 8: Update Firmware if Needed
+•	Ensure appliances are running the latest stable version to avoid bugs affecting performance routing [silver-peak.com]
+
+Step 9: Document and Validate
+•	Record: 
+o	BIO configurations
+o	Link health metrics
+o	Optimization settings
+o	Performance improvements
+  </pre>
+</div>
+</body>
+</html>
+

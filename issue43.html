@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43. Configuration Sync Issues</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>43. Configuration Sync Issues – Changes in Orchestrator not reflected on appliance</h1>
+  <h2>Cause</h2>
+  <p>Appliance not properly linked to the correct configuration group; Sync errors due to version mismatch</p>
+  <h2>Solution</h2>
+  <p>Reassign configuration group, check software versions, and force sync</p>
+  <h2>Step-by-Step Troubleshooting: Configuration Sync Issues</h2>
+  <pre>
+Step 1: Confirm Sync Status
+•	In Unity Orchestrator: 
+o	Go to Appliances → Configuration Status
+o	Check if the appliance shows “Out of Sync” or “Sync Failed”
+Step 2: Verify Configuration Group Assignment
+•	Navigate to: 
+o	Configuration → Configuration Groups
+•	Confirm the appliance is assigned to the correct group
+•	If misassigned: 
+o	Reassign to the appropriate group
+o	Apply changes
+Step 3: Check Software Version Compatibility
+•	Run on appliance CLI: 
+show version
+Show more lines:
+•	Compare with Orchestrator’s version
+•	If mismatch: 
+o	Upgrade appliance firmware to match Orchestrator version
+o	Follow validated update procedure
+Step 4: Force Configuration Sync
+•	In Orchestrator: 
+o	Select the appliance
+o	Click “Force Sync”
+•	Monitor sync progress and logs
+Step 5: Review Sync Logs for Errors
+•	In Orchestrator or CLI: 
+show log config-sync
+Show more lines:
+•	Look for: 
+o	XML/JSON parsing errors
+o	Policy conflicts
+o	Communication timeouts
+Step 6: Validate Appliance Connectivity
+•	Ensure appliance can reach Orchestrator: 
+o	Check DNS and gateway settings
+o	Confirm required ports (TCP 443, UDP 1194) are open
+Step 7: Reboot Appliance if Needed
+•	If sync continues to fail: 
+o	Reboot the appliance to clear temporary states
+o	Retry sync
+Step 8: Confirm Sync Success
+•	After sync: 
+o	Check that configuration changes are applied
+o	Validate routing, Boost, and policy updates
+Step 9: Document and Audit
+•	Record: 
+o	Configuration group assignment
+o	Firmware versions
+o	Sync timestamps and any errors
+  </pre>
+</div>
+</body>
+</html>

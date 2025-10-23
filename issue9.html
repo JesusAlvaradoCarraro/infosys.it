@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9. Unexpected reboot</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;color:#0f1724;padding:20px}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>9. Unexpected reboot</h1>
+  <h2>Cause</h2>
+  <p>Hardware/software issue</p>
+  <h2>Solution</h2>
+  <p>Review logs; contact support if frequent</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Confirm Reboot Event
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Events or Appliance > Logs.
+•	Look for entries like: 
+o	System rebooted
+o	Unexpected shutdown
+o	Watchdog triggered
+•	Note the timestamp, appliance name, and any error codes.
+Step 2: Review System Logs
+•	Access the appliance’s system logs via Orchestrator or CLI: 
+Shell command line:
+show log system
+show log crash
+•	Look for: 
+o	Kernel panics
+o	Hardware faults
+o	Software exceptions
+o	Temperature or power-related warnings
+Step 3: Check Appliance Health
+•	Go to Monitor > Appliances > System Health.
+•	Review: 
+o	CPU and memory usage
+o	Temperature sensors
+o	Disk status
+•	Look for anomalies that could trigger a reboot (e.g., overheating, resource exhaustion).
+Step 4: Validate Firmware Version
+•	Navigate to Configuration > Appliance > Software Version.
+•	Confirm the appliance is running a stable and supported firmware version.
+•	If not, consider upgrading to the latest recommended release.
+Step 5: Check for Scheduled Tasks
+•	Go to Configuration > Scheduled Tasks.
+•	Ensure there are no automated reboots or scripts that could be causing the issue.
+Step 6: Review Recent Changes
+•	Access Audit Logs under Configuration > Audit.
+•	Look for: 
+o	Policy pushes
+o	Software updates
+o	Configuration changes
+•	Correlate any changes with the reboot timestamp.
+Step 7: Contact Silver Peak Support (if frequent)
+•	If reboots are recurring or unexplained: 
+o	Gather logs and diagnostics: 
+	show tech-support
+	show log crash
+o	Open a case with Silver Peak TAC.
+o	Provide: 
+	Appliance serial number
+	Firmware version
+	Reboot timestamps
+	Log excerpts
+Step 8: Document and Monitor
+•	Record the incident and findings in your network operations log.
+•	Set up alerts for appliance uptime and system health.
+•	Consider enabling SNMP traps or syslog forwarding for proactive monitoring.
+  </pre>
+</div>
+</body>
+</html>

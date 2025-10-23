@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>55. Orchestrator Authentication or Token Error – Appliance fails to authenticate with Orchestrator</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+<a class="back" href="index.html">← Back to Index</a>
+<h1>55. Orchestrator Authentication or Token Error – Appliance fails to authenticate with Orchestrator</h1>
+<h2>Cause</h2>
+<p>Incorrect or expired activation token; Token not associated with the correct Orchestrator instance</p>
+<h2>Solution</h2>
+<p>Generate a new token from Orchestrator (Appliances → Add appliances); Re-enter token on the EdgeConnect appliance CLI or GUI</p>
+<h2>Step-by-Step Troubleshooting Process</h2>
+<pre>
+🔑 Step-by-Step Troubleshooting: Orchestrator Authentication or Token Error
+Step 1: Confirm Authentication Failure
+•	From appliance CLI: 
+show orchestrator connectivity
+Show more lines
+•	Look for: 
+o	“Authentication failed”
+o	“Token expired” or “Invalid token”
+Step 2: Verify Orchestrator IP/FQDN
+•	Run the next in the command line: 
+show orchestrator
+Show more lines
+•	Confirm: 
+o	Correct IP or FQDN of the Orchestrator
+o	DNS resolution is working
+Step 3: Check Token Validity
+•	In Orchestrator: 
+o	Go to Appliances → Add Appliances
+o	Generate a new activation token
+o	Ensure token is for the correct Orchestrator instance
+Step 4: Re-enter Token on Appliance
+•	From CLI: 
+orchestrator connect &lt;orchestrator-ip-or-FQDN&gt; token &lt;new-token&gt;
+Show more lines
+•	Or via GUI: 
+o	Navigate to System → Orchestrator Settings
+o	Paste the new token and apply
+Step 5: Confirm Registration
+•	After token entry: 
+show orchestrator connectivity
+Show more lines
+•	Status should show “Connected” and “Authenticated”
+Step 6: Monitor Logs
+•	Check the next out in the command line: 
+show log orchestrator
+Show more lines
+•	Look for: 
+o	Token mismatch
+o	Expiration errors
+o	Connectivity issues
+Step 7: Validate Licensing and Sync
+•	In Orchestrator: 
+o	Confirm appliance is listed and licensed
+o	Sync configuration if needed
+Step 8: Document Token and Registration
+•	Record: 
+o	Token generation timestamp
+o	Appliance serial number
+o	Orchestrator IP/FQDN
+</pre>
+</div>
+</body>
+</html>
+
+
+

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5. Alarms without visible impact</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;color:#0f1724;padding:20px}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>5. Alarms without visible impact</h1>
+  <h2>Cause</h2>
+  <p>Temporary link quality fluctuations</p>
+  <h2>Solution</h2>
+  <p>Review alarm history and monitor link stability</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify the Alarm
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Alarms.
+•	Filter by severity and time to locate recent alarms.
+•	Note the appliance, interface, and alarm type (e.g., latency, jitter, packet loss).
+Step 2: Check for Impact
+•	Go to Monitor > Flows or Monitor > Applications.
+•	Review traffic performance during the alarm window.
+•	Confirm whether there was any actual degradation (e.g., dropped packets, slow application response).
+Step 3: Review Alarm History
+•	In the alarm details, click History or View Past Events.
+•	Look for patterns: 
+o	Is the alarm recurring at specific times?
+o	Is it tied to a specific WAN link or provider?
+o	Are multiple appliances affected simultaneously?
+Step 4: Monitor Link Stability
+•	Navigate to Monitor > Interfaces.
+•	Select the WAN interface associated with the alarm.
+•	Review metrics like: 
+o	Latency
+o	Jitter
+o	Packet loss
+o	Bandwidth utilization
+•	Use the graph view to correlate fluctuations with alarm timestamps.
+Step 5: Validate Link Health with Provider
+•	If the link shows intermittent instability: 
+o	Contact the ISP or MPLS provider for diagnostics.
+o	Request a line test or performance report.
+o	Check for scheduled maintenance or known outages.
+Step 6: Adjust Alarm Thresholds (if needed)
+•	If alarms are triggered by minor fluctuations: 
+o	Go to Configuration > Alarms > Thresholds.
+o	Adjust sensitivity for: 
+	Latency
+	Jitter
+	Packet loss
+o	Ensure thresholds reflect real-world tolerances without suppressing critical alerts.
+Step 7: Enable Link Quality Monitoring
+•	Use Monitor > Link Quality to enable continuous tracking.
+•	Set up email or SNMP alerts for significant degradation.
+•	Optionally, configure adaptive path control to reroute traffic during poor link conditions.
+Step 8: Document and Follow Up
+•	Record the alarm details, investigation steps, and any changes made.
+•	Schedule a follow-up review to ensure the issue doesn’t recur.
+•	Consider implementing weekly link health reports for proactive monitoring.
+  </pre>
+</div>
+</body>
+</html>

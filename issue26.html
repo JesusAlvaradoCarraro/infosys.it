@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>26. Link congestion</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body><div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>26. Link congestion</h1>
+  <h2>Cause</h2>
+  <p>No traffic shaping or QoS</p>
+  <h2>Solution</h2>
+  <p>Configure QoS and apply traffic balancer</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Congested Links
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Interfaces > Bandwidth Utilization.
+•	Look for WAN interfaces showing: 
+o	High utilization
+o	Queue drops
+o	Latency spikes during peak hours
+Step 2: Analyze Traffic Composition
+•	Go to Monitor > Flows or Applications.
+•	Identify: 
+o	Top talkers
+o	Bandwidth-heavy applications
+o	Non-critical traffic consuming excessive resources
+Step 3: Review QoS Configuration
+•	Navigate to Configuration > Deployment > QoS Settings.
+•	Check if: 
+o	QoS is enabled
+o	Traffic classes are defined (e.g., voice, video, bulk data)
+o	Prioritization rules are applied
+•	Confirm that critical traffic (e.g., VoIP, business apps) is prioritized.
+Step 4: Configure or Adjust QoS Policies
+•	Define traffic classes based on: 
+o	Application type
+o	DSCP markings
+o	Source/destination IPs
+•	Assign: 
+o	Bandwidth limits
+o	Priority levels
+o	Queue behaviors
+•	Save and apply the updated QoS configuration.
+Step 5: Apply Traffic Balancer
+•	Go to Configuration > Deployment > Business Intent Overlays (BIOs).
+•	Enable load balancing across available WAN links.
+•	Set path preferences based on: 
+o	Link quality
+o	Traffic type
+o	Failover thresholds
+Step 6: Monitor Post-Change Performance
+•	Return to Monitor > Interfaces and Monitor > Flows.
+•	Confirm: 
+o	Reduced congestion
+o	Improved latency and throughput
+o	Balanced traffic distribution
+Step 7: Document and Audit
+•	Record QoS and BIO changes in your network change log.
+•	Periodically audit: 
+o	QoS effectiveness
+o	Traffic distribution
+o	Link performance trends
+  </pre>
+</div></body>
+</html>

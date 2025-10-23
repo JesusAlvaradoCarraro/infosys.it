@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44. Tunnel Establishment Failures</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>44. Tunnel Establishment Failures – IPsec tunnels fail to establish</h1>
+  <h2>Cause</h2>
+  <p>Incorrect site configuration, mismatched tunnel settings, NAT traversal issues</p>
+  <h2>Solution</h2>
+  <p>Review tunnel settings, check NAT configuration, and verify peer IPs</p>
+  <h2>Step-by-Step Troubleshooting: IPsec Tunnel Establishment Failures</h2>
+  <pre>
+Step 1: Confirm Tunnel Status
+•	In Unity Orchestrator: 
+o	Go to Monitoring → Tunnels
+o	Check tunnel status (Down, Error, Negotiating)
+•	From CLI: 
+show tunnels
+Step 2: Verify Site Configuration
+•	Ensure both sites: 
+o	Are correctly defined in Orchestrator
+o	Have matching overlay network settings
+o	Use compatible IKE/IPsec parameters
+Step 3: Check Peer IP Addresses
+•	Confirm: 
+o	Public IPs are correctly configured
+o	NAT IPs (if applicable) are properly mapped
+•	From CLI: 
+show ipsec status
+Step 4: Validate NAT Traversal Settings
+•	If either site is behind NAT: 
+o	Ensure NAT Traversal (NAT-T) is enabled
+o	Confirm UDP port 4500 is open
+•	Check firewall/NAT device for: 
+o	Static NAT mappings
+o	No double NAT scenarios
+Step 5: Review Firewall Rules
+•	Ensure the following ports are open between sites: 
+o	UDP 500 (IKE)
+o	UDP 4500 (NAT-T)
+o	ESP (IP protocol 50) if NAT-T is not used
+•	Confirm no deep packet inspection or filtering is interfering
+Step 6: Match Tunnel Settings
+•	In Orchestrator: 
+o	Go to Configuration → Tunnels
+o	Check: 
+	IKE version (v1 or v2)
+	Encryption/authentication algorithms
+	Pre-shared keys or certificates
+•	Ensure both ends match exactly
+Step 7: Restart Tunnel Negotiation
+•	From CLI: 
+ipsec restart
+•	Or disable/re-enable tunnel in Orchestrator
+Step 8: Monitor Logs for Tunnel Errors
+•	On both appliances: 
+show log ipsec
+•	Look for: 
+o	Authentication failures
+o	Proposal mismatches
+o	NAT detection issues
+Step 9: Validate Time Synchronization
+•	Ensure both appliances have correct system time
+•	Time drift can cause IKE negotiation failures
+Step 10: Document and Confirm Tunnel Establishment
+•	Record: 
+o	Tunnel parameters
+o	NAT/firewall settings
+o	Any changes made
+•	Confirm tunnel status is “Up” and traffic is flowing
+  </pre>
+</div>
+</body>
+</html>

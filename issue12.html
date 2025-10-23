@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12. Optimization lost (asymmetry)</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>12. Optimization lost (asymmetry)</h1>
+  <h2>Cause</h2>
+  <p>Return traffic bypasses EdgeConnect</p>
+  <h2>Solution</h2>
+  <p>Ensure bidirectional traffic through EdgeConnect</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify the Affected Flow
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Flows.
+•	Locate the flow where optimization is lost.
+•	Confirm that forward traffic goes through EdgeConnect, but return traffic does not.
+Step 2: Confirm Appliance Placement
+•	Ensure that EdgeConnect appliances are correctly placed inline or in-path for both directions.
+•	Check that both source and destination sites have EdgeConnect appliances actively handling traffic.
+Step 3: Review Server Gateway Configuration
+•	Access the server or endpoint at the remote site.
+•	Run in the command line the next: 
+ip route
+or 
+route print
+Show more lines: 
+•	Confirm that the default gateway is the LAN-side IP of the EdgeConnect appliance.
+•	If the gateway is a different router, return traffic may bypass optimization.
+Step 4: Check Routing Tables on EdgeConnect
+•	Go to Configuration > Deployment > Appliances.
+•	Select the appliance and review its routing table.
+•	Ensure it has a valid route back to the source subnet via the tunnel.
+Step 5: Validate Tunnel Policies and BIOs
+•	Navigate to Configuration > Deployment > Tunnel Policies and Business Intent Overlays (BIOs).
+•	Confirm that: 
+o	The tunnel is allowed between the two appliances.
+o	The overlay is configured for bidirectional traffic.
+o	No asymmetric path preferences are set (e.g., one direction via MPLS, the other via Internet).
+Step 6: Use Packet Capture to Confirm Path
+•	Use Orchestrator > Tools > Packet Capture on both appliances.
+•	Capture traffic for the affected flow.
+•	Confirm whether return packets are: 
+o	Bypassing EdgeConnect
+o	Arriving via a different path
+o	Not arriving at all
+Step 7: Adjust Routing or Gateway Settings
+•	On the server or upstream router: 
+o	Set the default gateway to the EdgeConnect appliance.
+o	Or add a static route for the source subnet via EdgeConnect. Example (Linux):
+sudo ip route add <source subnet> via <EdgeConnect LAN IP>
+
+Step 8: Validate Optimization Restoration
+•	Return to Monitor > Flows.
+•	Confirm that traffic is now optimized in both directions.
+•	Check for latency reduction, compression, and deduplication metrics.
+Step 9: Document and Monitor
+•	Record the routing and gateway changes.
+•	Set up alerts for optimization loss or asymmetric flows.
+•	Periodically audit routing and gateway configurations across critical endpoints.
+  </pre>
+</div>
+</body>
+</html>

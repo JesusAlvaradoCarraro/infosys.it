@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>67. Tunnel Key Mismatch</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+<a class="back" href="index.html">← Back to Index</a>
+<h1>67. Tunnel Key Mismatch</h1>
+<h2>Cause</h2>
+<p>Key Mismatch Between Appliances</p>
+<h2>Solution</h2>
+<p>Reconfigure Tunnel Keys, Verify Encryption Settings</p>
+<h2>Step-by-Step Troubleshooting</h2>
+<pre>
+Step 1: Identify Symptoms
+•	Tunnel up on one appliance, down on the other
+•	One-way traffic, IKE failures or ESP drops
+
+Step 2: Verify Tunnel Status
+•	Orchestrator → Monitoring → Tunnels
+•	Check state, Tx/Rx counters, error messages
+
+Step 3: Check Encryption Settings
+•	Configuration → Tunnels → Encryption Settings
+•	Confirm IKE version, encryption algorithm, DH group
+
+Step 4: Validate Tunnel Keys
+•	SSH into appliances: show ipsec sa
+•	Compare SPI, keys, lifetimes
+
+Step 5: Reconfigure Tunnel Settings
+•	Orchestrator → Configuration → Tunnels
+•	Delete/recreate tunnel with matching shared secret or certificate
+
+Step 6: Restart Tunnel Negotiation
+•	CLI: clear ipsec sa
+•	Monitor IKE exchange logs
+
+Step 7: Test Tunnel Connectivity
+•	ping -I &lt;local IP&gt; &lt;remote IP&gt;, traceroute -s &lt;local IP&gt; &lt;remote IP&gt;
+
+Step 8: Enable Logging for IKE/IPsec
+•	Orchestrator → Administration → Logging
+•	Enable debug logs and review
+
+Step 9: Consult Aruba TAC if Needed
+•	Collect logs/config snapshots, open support case
+
+Step 10: Document and Monitor
+•	Record tunnel settings, encryption profiles, key rotation
+•	Set alerts for flaps or one-way detection
+</pre>
+</div>
+</body>
+</html>

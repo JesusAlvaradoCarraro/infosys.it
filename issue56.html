@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>56. ZTP (Zero Touch Provisioning) Fails</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none;margin-bottom:10px}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+<a class="back" href="index.html">← Back to Index</a>
+<h1>56. ZTP (Zero Touch Provisioning) Fails</h1>
+<h2>Cause</h2>
+<p>Appliance cannot reach ZTP server (DNS, proxy, or internet issues); Incorrect ZTP domain configured; Device shipped with old firmware incompatible with ZTP process</p>
+<h2>Solution</h2>
+<p>Test reachability (ping ztp.silver-peak.com); Ensure DHCP provides valid gateway & DNS; Manually upgrade firmware if needed; Reboot & retry provisioning</p>
+<h2>Step-by-Step Troubleshooting</h2>
+<pre>
+Step 1: Confirm ZTP Failure
+• Appliance does not appear in Orchestrator after power-up
+• No automatic provisioning occurs
+• LED indicators may show error or idle state
+
+Step 2: Test Internet and ZTP Server Reachability
+• CLI: ping ztp.silver-peak.com, ping 8.8.8.8
+• If unreachable:
+  o Check WAN interface status
+  o Validate gateway and DNS settings
+
+Step 3: Verify DHCP Configuration
+• Ensure DHCP server provides:
+  o Valid default gateway
+  o Working DNS server
+• CLI: show ip interface brief, show dns
+
+Step 4: Check ZTP Domain Configuration
+• CLI: show ztp
+• Confirm ZTP domain is set to ztp.silver-peak.com
+• If incorrect:
+  configure terminal
+  ztp domain ztp.silver-peak.com
+
+Step 5: Inspect Firmware Version
+• CLI: show version
+• If firmware is outdated or incompatible:
+  o Download latest image from Silver Peak support
+  o Manually upgrade via USB or local file transfer
+
+Step 6: Reboot Appliance
+• After correcting settings or upgrading firmware:
+  reboot
+• Monitor for ZTP provisioning attempt
+
+Step 7: Monitor Logs
+• CLI: show log ztp, show log system
+• Look for DNS errors, unreachable servers, or provisioning failures
+
+Step 8: Confirm Appliance Appears in Orchestrator
+• Orchestrator → Appliances → Pending Activation
+• Verify appliance is listed and ready for onboarding
+
+Step 9: Document ZTP Process
+• Record:
+  o Firmware version
+  o DHCP and DNS settings
+  o ZTP domain and provisioning status
+</pre>
+</div>
+</body>
+</html>
+

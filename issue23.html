@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>23. Packet loss or high jitter</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body><div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>23. Packet loss or high jitter</h1>
+  <h2>Cause</h2>
+  <p>Physical link issues or congestion</p>
+  <h2>Solution</h2>
+  <p>Check physical layer, monitor traffic, optimize paths</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Affected Traffic
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Flows or Applications.
+•	Locate traffic showing signs of: 
+o	Packet loss
+o	High jitter
+o	Latency spikes
+•	Note the source/destination, application type, and current path.
+Step 2: Review Link Quality Metrics
+•	Go to Monitor > Interfaces > Link Quality.
+•	Select the WAN interface in question.
+•	Review: 
+o	Latency
+o	Jitter
+o	Packet loss
+o	Availability trends
+•	Compare against thresholds defined in Path Control Settings.
+Step 3: Check Physical Layer Health
+•	If onsite: 
+o	Inspect cables, connectors, and SFPs.
+o	Check for loose connections, damaged ports, or electrical interference.
+•	If remote: 
+o	Use interface statistics: 
+show interface <interface-name>
+Show more lines:
+o	Look for: 
+	CRC errors
+	Input/output drops
+	Link flaps
+Step 4: Monitor Traffic Load
+•	Go to Monitor > Interfaces > Bandwidth Utilization.
+•	Check for: 
+o	Congestion during peak hours
+o	Oversubscription
+o	Burst traffic patterns
+•	Use Flow Monitoring to identify heavy applications or users.
+Step 5: Optimize Path Selection
+•	Navigate to Configuration > Deployment > Business Intent Overlays (BIOs).
+•	Adjust overlays to: 
+o	Prefer higher-quality paths for sensitive traffic (e.g., VoIP, video).
+o	Enable dynamic path control to reroute during degradation.
+o	Set thresholds for latency, jitter, and loss.
+Step 6: Test and Validate
+•	Use ping and traceroute to test path stability.
+•	Confirm that traffic is now routed over optimal links.
+•	Monitor under Monitor > Flows for performance improvements.
+Step 7: Engage ISP (if needed)
+•	If physical issues or congestion persist: 
+o	Contact the ISP with link logs and timestamps.
+o	Request diagnostics or line testing.
+Step 8: Document and Monitor
+•	Record findings and changes in your network change log.
+•	Set up alerts for link degradation.
+•	Periodically audit: 
+o	Link performance
+o	Path control behavior
+o	Interface health
+  </pre>
+</div></body>
+</html>

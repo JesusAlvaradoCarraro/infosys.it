@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>34. Flow and routing variations</title>
+<style>
+body {font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} 
+.card {max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} 
+a.back {display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} 
+pre {background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} 
+h1 {color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>34. Flow and routing variations</h1>
+  <h2>Cause</h2>
+  <p>Recurring asymmetry, misconfigurations</p>
+  <h2>Solution</h2>
+  <p>Full review of route tables, zones, and design</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Validate Network Design Consistency
+•	Review the topology in Unity Orchestrator.
+•	Confirm that zones (LAN/WAN/DMZ) are consistently defined across all sites.
+•	Ensure routing domains and virtual networks are properly segmented.
+Step 2: Inspect Route Tables on EdgeConnect Appliances
+•	Access each appliance via Orchestrator or CLI.
+•	Run: 
+show route
+Show more lines:
+to list all learned and advertised routes.
+•	Check for: 
+o	Missing routes
+o	Overlapping subnets
+o	Unexpected default routes
+Step 3: Analyze Routing Protocol Configuration
+•	Verify correct configuration of: 
+o	OSPF: Area IDs, authentication, redistribution
+o	BGP: ASN, neighbor relationships, route maps
+o	Static routes: Ensure they don’t override dynamic paths unintentionally
+Step 4: Check for Asymmetric Routing
+•	Use Flow Monitoring in Orchestrator to trace path of specific flows.
+•	If asymmetry is detected: 
+o	Review Dynamic Path Control (DPC) policies
+o	Check route preferences and metrics
+o	Validate failover behavior and load balancing
+Step 5: Review Route Policies and Redistribution Rules
+•	In Orchestrator: 
+o	Navigate to Configuration → Routing → Route Policies
+o	Inspect route maps for: 
+	Filtering rules
+	Metric manipulation
+	Redistribution between protocols
+•	Ensure policies are applied consistently across sites.
+Step 6: Validate Zone-Based Firewall and NAT Rules
+•	Confirm that traffic is allowed between zones as expected.
+•	Check for NAT rules that may alter flow behavior or break routing symmetry.
+Step 7: Use Real-Time Path Visualization
+•	In Orchestrator, use Path Visualization to see how traffic is routed.
+•	Identify any unexpected detours or tunnel usage.
+Step 8: Audit Overlay Routing Design
+•	Ensure overlay tunnels are correctly established.
+•	Validate advertisement of LAN subnets into overlay.
+•	Confirm route prioritization between underlay and overlay paths.
+Step 9: Review Routing Failover and ECMP Behavior
+•	Check how the system handles: 
+o	Link failures
+o	Equal-cost multipath (ECMP)
+•	Tune path selection algorithms if needed.
+Step 10: Document and Simulate Changes
+•	Before applying changes: 
+o	Document current routing state
+o	Use lab or simulation environment if available
+•	Apply changes incrementally and monitor impact.
+  </pre>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>57. WAN Link Not Coming Up</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none;margin-bottom:10px}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+<a class="back" href="index.html">← Back to Index</a>
+<h1>57. WAN Link Not Coming Up</h1>
+<h2>Cause</h2>
+<p>Wrong physical interface mapping; Incorrect VLAN tagging or MTU mismatch; ISP not providing IP via DHCP or static misconfiguration</p>
+<h2>Solution</h2>
+<p>Check show interface for link status; Verify correct VLANs & MTU under Configuration → Interfaces; If using static IP, double-check gateway & DNS</p>
+<h2>Step-by-Step Troubleshooting</h2>
+<pre>
+Step 1: Check Physical Connectivity
+• Ensure cable is properly connected to the correct WAN port
+• Verify link lights on appliance and ISP device
+
+Step 2: Run Interface Status Check
+• CLI: show interface <wan-interface-name>
+• Look for link status, speed/duplex, errors or flapping
+
+Step 3: Verify Interface Mapping
+• Orchestrator → Configuration → Networking → Interfaces
+• Confirm interface assigned as WAN and correct physical port selected
+
+Step 4: Check VLAN Tagging
+• Confirm VLAN ID and switch port configuration
+• CLI: show vlan
+
+Step 5: Validate MTU Settings
+• CLI: show interface <wan-interface-name>
+• Adjust MTU if needed: configure terminal → interface <wan-interface-name> → mtu <value>
+
+Step 6: Check IP Assignment Method
+• DHCP: show dhcp status, confirm ISP assigns IP
+• Static: verify IP, subnet mask, default gateway, DNS servers
+
+Step 7: Test Connectivity
+• Ping gateway: ping <gateway-ip>
+• Ping external IP: ping 8.8.8.8
+
+Step 8: Monitor Logs
+• CLI: show log interface, show log system
+• Look for link negotiation failures, DHCP errors, VLAN mismatches
+
+Step 9: Reboot or Restart Interface
+• CLI: interface restart <wan-interface-name>
+• Or reboot appliance if needed
+
+Step 10: Document Configuration
+• Record interface role, VLAN/MTU, IP configuration
+</pre>
+</div>
+</body>
+</html>
+

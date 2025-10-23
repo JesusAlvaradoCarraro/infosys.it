@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39. Frequent reboots</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>39. Frequent reboots</h1>
+  <h2>Cause</h2>
+  <p>Overheating or hardware/software issues</p>
+  <h2>Solution</h2>
+  <p>Analyze logs, firmware, environment</p>
+  <h2>Step-by-Step Troubleshooting: Frequent Reboots</h2>
+  <pre>
+Step 1: Confirm Reboot Events
+•	In Unity Orchestrator or CLI, check system logs: 
+show log system
+Show more lines:
+•	Look for: 
+o	Unexpected shutdowns
+o	Kernel panic messages
+o	Watchdog timer triggers
+Step 2: Check System Health Metrics
+•	In Orchestrator: 
+o	Go to Monitoring → System Health
+•	Review: 
+o	CPU and memory usage
+o	Temperature readings
+o	Fan status (if available)
+Step 3: Inspect Environmental Conditions
+•	Verify: 
+o	Appliance is in a well-ventilated area
+o	No airflow obstructions
+o	Room temperature is within operating range (typically < 40°C)
+•	If overheating is suspected: 
+o	Improve cooling
+o	Relocate appliance
+Step 4: Review Firmware Version and Stability
+•	Run the next: 
+show version
+Show more lines:
+•	Check release notes for known reboot-related bugs.
+•	If outdated or buggy: 
+o	Plan a firmware upgrade following validated procedures
+Step 5: Check Hardware Integrity
+•	Run hardware diagnostics (if supported by model).
+•	Look for: 
+o	Failing memory
+o	Faulty storage
+o	Power supply issues
+Step 6: Validate Configuration Consistency
+•	Ensure: 
+o	No conflicting routing or Boost policies
+o	No excessive logging or debug settings enabled
+•	Misconfigurations can cause instability under load.
+Step 7: Monitor After Mitigation
+•	After addressing environmental or firmware issues: 
+o	Monitor uptime via Orchestrator
+o	Set alerts for unexpected reboots
+Step 8: Engage Silver Peak Support if Needed
+•	If reboots persist: 
+o	Collect logs and diagnostics
+o	Open a support case with Silver Peak
+Step 9: Document Findings and Actions
+•	Record: 
+o	Root cause (if found)
+o	Mitigation steps
+o	Firmware version
+o	Environmental adjustments
+  </pre>
+</div>
+</body>
+</html>

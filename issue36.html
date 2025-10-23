@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>36. Boost not applied</title>
+<style>
+body {font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} 
+.card {max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} 
+a.back {display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} 
+pre {background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} 
+h1 {color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>36. Boost not applied</h1>
+  <h2>Cause</h2>
+  <p>Asymmetry or low capacity</p>
+  <h2>Solution</h2>
+  <p>Ensure symmetric paths, increase boost limit</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Confirm Boost Is Enabled
+•	In Unity Orchestrator, go to: 
+o	Configuration → Boost
+•	Check if Boost is enabled for the affected application or traffic class.
+•	If disabled, enable it and apply changes.
+Step 2: Identify Traffic Flows Not Using Boost
+•	Use Flow Monitoring to inspect traffic paths.
+•	Look for flows that bypass Boost due to: 
+o	Asymmetric routing
+o	Low bandwidth links
+o	Policy exclusions
+Step 3: Check for Asymmetric Paths
+•	Use Path Visualization to trace both directions of the flow.
+•	If paths differ: 
+o	Review Dynamic Path Control (DPC) settings
+o	Adjust routing policies to enforce symmetry
+o	Validate tunnel health and failover behavior
+Step 4: Review Boost Capacity Limits
+•	In Orchestrator, check: 
+o	Boost license limits
+o	Current usage vs. maximum capacity
+•	If Boost is capped: 
+o	Consider increasing the Boost license
+o	Reallocate Boost resources to critical flows
+Step 5: Validate Application Classification
+•	Ensure the application is correctly identified and classified.
+•	Misclassified traffic may not be eligible for Boost.
+Step 6: Inspect WAN Path Conditions
+•	Boost may be disabled on paths with: 
+o	High loss
+o	Excessive jitter
+o	Low bandwidth
+•	Use Link Health Monitoring to assess path quality.
+Step 7: Adjust Boost Policies
+•	Navigate to: 
+o	Configuration → Boost Policies
+•	Modify: 
+o	TCP acceleration settings
+o	CIFS optimizations
+o	Compression thresholds
+Step 8: Monitor Boost Effectiveness
+•	After enabling or adjusting Boost: 
+o	Use Boost Reports to track compression ratios, throughput gains, and latency improvements
+o	Validate with end-user feedback or application performance metrics
+Step 9: Document and Audit
+•	Record changes made to Boost settings and routing policies.
+•	Schedule periodic audits to ensure Boost remains effective and properly allocated.
+  </pre>
+</div>
+</body>
+</html>

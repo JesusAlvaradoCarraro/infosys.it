@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>53. Routing Table Conflicts – Traffic blackholing, routing loops</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+<a class="back" href="index.html">← Back to Index</a>
+<h1>53. Routing Table Conflicts – Traffic blackholing, routing loops</h1>
+<h2>Cause</h2>
+<p>Overlapping subnets or incorrect static routes</p>
+<h2>Solution</h2>
+<p>Review routing policies and subnet assignments</p>
+<h2>Step-by-Step Troubleshooting Process</h2>
+<pre>
+🧭 Step-by-Step Troubleshooting: Routing Table Conflicts
+Step 1: Identify Symptoms
+•	Traffic not reaching destination
+•	Routing loops or blackholing
+•	Tunnel instability or asymmetric flows
+Step 2: Review Routing Table
+•	On the appliance CLI: 
+show route
+Show more lines
+•	Look for: 
+o	Duplicate or overlapping subnets
+o	Conflicting next-hop entries
+o	Unexpected default routes
+Step 3: Check Static Route Configuration
+•	In Orchestrator: 
+o	Go to Configuration → Routing → Static Routes
+•	Confirm: 
+o	Correct subnet masks
+o	Proper next-hop IPs
+o	No overlapping entries with dynamic routes
+Step 4: Inspect Dynamic Routing Protocols
+•	If using OSPF or BGP: 
+o	Check for route redistribution conflicts
+o	Validate route filtering and metrics
+•	From CLI: 
+show ospf route
+show bgp route
+Show more lines
+Step 5: Validate Subnet Assignments
+•	Ensure: 
+o	LAN/WAN interfaces have unique, non-overlapping subnets
+o	No duplicate IP ranges across sites
+•	Use: 
+show ip interface brief
+Show more lines
+Step 6: Check Route Policies
+•	In Orchestrator: 
+o	Go to Configuration → Routing → Route Policies
+•	Review: 
+o	Route maps
+o	Filtering rules
+o	Metric manipulation
+Step 7: Resolve Conflicts
+•	Remove or adjust: 
+o	Overlapping static routes
+o	Conflicting dynamic advertisements
+•	Reassign subnets if needed to eliminate overlap
+Step 8: Restart Routing Services
+•	From CLI: 
+routing restart
+Show more lines
+•	Or reboot appliance if necessary
+Step 9: Monitor Post-Change Behavior
+•	Confirm: 
+o	Traffic flows correctly
+o	No loops or blackholes
+o	Routing table is clean and consistent
+Step 10: Document Routing Design
+•	Record: 
+o	Subnet assignments
+o	Static and dynamic route entries
+o	Any changes made
+</pre>
+</div>
+</body>
+</html>
+
+

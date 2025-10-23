@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>58. Underlay Connectivity / Reachability Problems</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none;margin-bottom:10px}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+<a class="back" href="index.html">← Back to Index</a>
+<h1>58. Underlay Connectivity / Reachability Problems</h1>
+<h2>Cause</h2>
+<p>Routes missing in the underlay; ISP NAT blocking UDP encapsulation traffic; IPsec tunnels failing due to mismatched parameters</p>
+<h2>Solution</h2>
+<p>Check <code>show tunnel statistics</code> or <code>show tunnels</code> for errors; Verify BGP/OSPF peering if used; Confirm UDP 41641 (default) & 500/4500 (IPsec) are open</p>
+<h2>Step-by-Step Troubleshooting</h2>
+<pre>
+Step 1: Check Tunnel Status
+• CLI: show tunnels, show tunnel statistics
+• Look for:
+  o Tunnel state (Down, Negotiating, Error)
+  o Packet loss, latency, or jitter
+  o Error counters
+
+Step 2: Verify Underlay Routing
+• CLI: show route
+• Confirm routes to remote peer IPs exist
+• No blackholing or missing next-hop entries
+
+Step 3: Inspect BGP/OSPF Peering (if used)
+• BGP: show bgp neighbors, show bgp route
+• OSPF: show ospf neighbors, show ospf route
+• Ensure peering is established and routes are exchanged
+
+Step 4: Test Underlay Connectivity
+• CLI: ping <remote-peer-ip>
+• If unreachable:
+  o Check upstream routing
+  o Validate WAN interface status
+
+Step 5: Check NAT and Firewall Rules
+• Ensure the following ports are open:
+  UDP 41641 – Silver Peak tunnel encapsulation
+  UDP 500   – IKE (IPsec)
+  UDP 4500  – NAT Traversal (IPsec)
+• If NAT is present:
+  o Enable NAT Traversal (NAT-T)
+  o Avoid double NAT scenarios
+
+Step 6: Validate Tunnel Parameters
+• Orchestrator → Configuration → Tunnels
+• Check IKE version, encryption/authentication, pre-shared keys or certificates
+
+Step 7: Restart Tunnel Services
+• CLI: ipsec restart, tunnel restart
+
+Step 8: Monitor Logs
+• CLI: show log ipsec, show log tunnel
+• Look for NAT detection failures, IKE negotiation errors, routing issues
+
+Step 9: Document Configuration
+• Record:
+  o Underlay routes
+  o Tunnel parameters
+  o NAT/firewall settings
+  o Any changes made
+</pre>
+</div>
+</body>
+</html>
+
+

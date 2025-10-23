@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40. Authentication issues</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>40. Authentication issues</h1>
+  <h2>Cause</h2>
+  <p>RADIUS/TACACS config error or invalid credentials</p>
+  <h2>Solution</h2>
+  <p>Check authentication config and update credentials</p>
+  <h2>Step-by-Step Troubleshooting: Authentication Issues</h2>
+  <pre>
+Step 1: Identify the Authentication Method
+•	Determine if the appliance is using: 
+o	Local authentication
+o	RADIUS
+o	TACACS+
+•	In Unity Orchestrator: 
+o	Go to Administration → Authentication Settings
+Step 2: Review Authentication Logs
+•	Check logs for failed login attempts in the command line: 
+show log auth
+Show more lines:
+•	Look for: 
+o	Timeout errors
+o	Credential mismatches
+o	Server unreachable messages
+Step 3: Validate Server Reachability
+•	From the appliance CLI or Orchestrator: 
+o	Ping the RADIUS/TACACS server
+o	Confirm port accessibility (typically UDP 1812 for RADIUS, TCP 49 for TACACS+)
+Step 4: Verify Server Configuration
+•	On the authentication server: 
+o	Confirm the EdgeConnect appliance is registered
+o	Check shared secret/key matches
+o	Ensure user accounts are active and authorized
+Step 5: Review Appliance Configuration
+•	In Orchestrator: 
+o	Go to Configuration → Authentication
+o	Confirm: 
+	Server IP/hostname
+	Port number
+	Shared secret
+	Timeout and retry settings
+Step 6: Test Authentication
+•	Use a test account to verify login.
+•	If using CLI: 
+test radius-server <server-ip> user <username> password <password>
+Step 7: Update Credentials if Needed
+•	If credentials are invalid: 
+o	Reset or update them on the authentication server
+o	Sync changes with Orchestrator
+Step 8: Monitor Authentication Success
+•	After changes: 
+o	Attempt login via GUI and CLI
+o	Confirm successful authentication
+o	Check logs for confirmation
+Step 9: Document Configuration
+•	Record: 
+o	Server details
+o	Authentication method
+o	Any changes made
+•	Store securely for audit and recovery
+  </pre>
+</div>
+</body>
+</html>

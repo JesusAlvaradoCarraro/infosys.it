@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>52. Time Sync Issues (NTP) – Certificate errors, tunnel failures</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+<a class="back" href="index.html">← Back to Index</a>
+<h1>52. Time Sync Issues (NTP) – Certificate errors, tunnel failures</h1>
+<h2>Cause</h2>
+<p>Appliance time out of sync with Orchestrator</p>
+<h2>Solution</h2>
+<p>Configure NTP correctly and verify time sync</p>
+<h2>Step-by-Step Troubleshooting Process</h2>
+<pre>
+⏱️ Step-by-Step Troubleshooting: Time Sync Issues (NTP)
+Step 1: Identify Symptoms
+•	Look for: 
+o	Certificate validation errors
+o	Tunnel negotiation failures
+o	Logs showing time drift or sync errors
+Step 2: Check Current Time Settings
+•	From appliance CLI: 
+show clock
+show ntp status
+Show more lines
+•	Compare appliance time with Orchestrator time
+Step 3: Verify NTP Server Configuration
+•	Run the next command: 
+show ntp
+Show more lines
+•	Confirm: 
+o	NTP server IP or FQDN is correctly set
+o	Server is reachable
+Step 4: Test NTP Server Reachability
+•	Ping NTP server: 
+ping &lt;ntp-server-ip&gt;
+Show more lines
+•	If unreachable: 
+o	Check DNS and gateway settings
+o	Validate firewall rules (UDP port 123 must be open)
+Step 5: Use Reliable NTP Servers
+•	Recommended: 
+o	time.google.com
+o	pool.ntp.org
+o	129.6.15.28 (NIST)
+•	Update NTP settings: 
+configure terminal
+ntp server &lt;ntp-server-ip&gt;
+Show more lines
+Step 6: Force Time Sync
+•	From CLI: 
+ntp sync
+•	Confirm sync status: 
+show ntp status
+Show more lines
+Step 7: Monitor Logs for Time-Related Errors
+•	Check the next commands: 
+show log system
+show log ntp
+Show more lines
+•	Look for certificate validation failures or tunnel negotiation issues tied to time drift
+Step 8: Revalidate Certificates and Tunnels
+•	After time sync: 
+o	Retry tunnel establishment
+o	Recheck certificate status
+Step 9: Document Configuration
+•	Record: 
+o	NTP server details
+o	Time sync status
+o	Any changes made
+</pre>
+</div>
+</body>
+</html>
+

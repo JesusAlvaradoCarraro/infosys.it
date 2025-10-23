@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. Step-by-Step: Enable a Disabled Interface in Silver Peak Unity Orchestrator</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;color:#0f1724;margin:0;padding:20px}
+  .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+  h1{color:#0b5cff;margin:0 0 8px}
+  h2{color:#0f1724}
+  pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+  a.back{display:inline-block;margin-bottom:12px;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>1. Step-by-Step: Enable a Disabled Interface in Silver Peak Unity Orchestrator</h1>
+  <h2>Cause</h2>
+  <p>Interface administratively disabled</p>
+  <h2>Solution</h2>
+  <p>Enable interface in Orchestrator UI or via CLI</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+1. Log into Unity Orchestrator
+•	Open your browser and go to the Unity Orchestrator URL.
+•	Log in with your admin credentials.
+2. Navigate to the Appliance
+•	Go to Configuration > Appliances.
+•	Select the affected EdgeConnect appliance (e.g., branch or HQ).
+3. Access the Interface Settings
+•	Click on the appliance name to open its configuration.
+•	Go to the Networking tab.
+•	Select Interfaces from the left-hand menu.
+4. Identify the Disabled Interface
+•	Look for the interface marked as Disabled.
+•	You’ll see a red or grey status indicator and possibly a tooltip saying “Manually configured as disabled.”
+5. Edit the Interface Configuration
+•	Click the Edit (pencil icon) next to the disabled interface.
+•	In the configuration window, locate the “Admin Status” or “Enable Interface” option.
+6. Enable the Interface
+•	Change the status from Disabled to Enabled.
+•	Confirm any additional settings like IP address, VLAN, or MTU if needed.
+7. Save and Apply Changes
+•	Click Save.
+•	Then click Apply Changes to push the configuration to the appliance.
+8. Verify Interface Status
+•	Go back to the Monitoring tab.
+•	Check the interface status—it should now show as Up or Connected.
+•	Optionally, run a ping test or check traffic flow to confirm functionality.
+________________________________________
+🛠️ Optional CLI Method (if needed)
+If you have CLI access to the appliance:
+
+show interfaces
+configure terminal
+interface <interface-name>
+no shutdown
+
+  </pre>
+</div>
+</body>
+</html>

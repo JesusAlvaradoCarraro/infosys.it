@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10. Return traffic not via tunnel</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;color:#0f1724;padding:20px}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>10. Return traffic not via tunnel</h1>
+  <h2>Cause</h2>
+  <p>Incorrect gateway or routing setup</p>
+  <h2>Solution</h2>
+  <p>Adjust server gateway and routing configuration</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify the Affected Flow
+•	Log into Silver Peak Orchestrator.
+•	Go to Monitor > Flows.
+•	Locate the flow where return traffic is not traversing the tunnel.
+•	Confirm that forward traffic goes through the tunnel, but return traffic does not.
+Step 2: Verify Server Gateway Configuration
+•	Access the server or endpoint device involved in the flow.
+•	Run: 
+Command Line you should type the next:
+ip route
+or 
+route print
+if you what to check more lines
+•	Check the default gateway: 
+o	It should point to the LAN-side IP of the Silver Peak appliance.
+o	If it points to a different router, return traffic may bypass the tunnel.
+Step 3: Check Static Routes on Server
+•	Look for any static routes that override the default gateway.
+•	Ensure there are no routes sending traffic directly to the WAN or another device.
+Step 4: Validate Appliance LAN Interface Configuration
+•	In Orchestrator, go to Configuration > Deployment > Appliances.
+•	Select the appliance and verify: 
+o	LAN interface IP
+o	Subnet mask
+o	Reachability from the server
+Step 5: Confirm Tunnel Policy and Path Control
+•	Go to Configuration > Deployment > Tunnel Policies.
+•	Ensure the policy allows bidirectional traffic for the application or subnet.
+•	Check Path Control settings to confirm that return traffic is not being rerouted due to: 
+o	Latency
+o	Loss
+o	Policy override
+Step 6: Test Return Path
+•	From the server, run: 
+Shell Command Line:
+traceroute <remote IP>
+Show more lines
+•	Confirm the return path goes through the Silver Peak appliance.
+•	If not, adjust the gateway or routing table.
+Step 7: Adjust Routing Configuration
+•	On the server: 
+o	Set the default gateway to the Silver Peak LAN IP.
+o	Or add a static route for the remote subnet via the Silver Peak appliance. Example (Linux):
+Shell
+sudo ip route add <remote subnet> via <Silver Peak LAN IP>
+Show more lines
+Step 8: Validate Flow Symmetry
+•	Return to Monitor > Flows.
+•	Confirm that both forward and return traffic now traverse the tunnel.
+•	Check for latency, jitter, and packet loss to ensure optimal performance.
+Step 9: Document and Monitor
+•	Record the routing change in your network documentation.
+•	Set up alerts for asymmetric routing or tunnel bypass events.
+•	Periodically audit server gateway settings across critical endpoints.
+  </pre>
+</div>
+</body>
+</html>

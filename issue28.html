@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>28. Traffic bypassing SD-WAN tunnels</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body><div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>28. Traffic bypassing SD-WAN tunnels</h1>
+  <h2>Cause</h2>
+  <p>Static routes or policies on external routers</p>
+  <h2>Solution</h2>
+  <p>Fix external routing and firewall policies</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Bypassed Traffic
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Flows.
+•	Locate traffic that: 
+o	Does not traverse SD-WAN tunnels
+o	Uses direct internet or MPLS paths
+o	Shows degraded performance or lacks optimization
+•	Note the source/destination IPs, application type, and current path.
+Step 2: Review Routing on EdgeConnect Appliance
+•	Run the next in the command line: 
+show ip route
+Show more lines:
+•	Confirm that the appliance has correct routes for the traffic in question.
+•	Check for missing routes or incorrect next-hops.
+Step 3: Inspect External Router Configuration
+•	Access the upstream router (e.g., core switch, firewall, or gateway).
+•	Review: 
+o	Static routes
+o	Policy-based routing (PBR)
+o	Default gateway settings
+•	Look for routes that bypass EdgeConnect and send traffic directly to WAN.
+Step 4: Validate Firewall Policies
+•	On the external firewall: 
+o	Check access rules and NAT policies.
+o	Ensure traffic is not being redirected or excluded from SD-WAN paths.
+o	Confirm that EdgeConnect IPs and subnets are trusted and allowed.
+Step 5: Correct Routing and Policies
+•	Modify external router/firewall configuration to: 
+o	Route traffic through EdgeConnect LAN interface
+o	Remove or adjust static routes that bypass SD-WAN
+o	Update PBR rules to prefer SD-WAN tunnels for specific traffic types
+Step 6: Validate Tunnel Usage
+•	Return to Monitor > Flows in Orchestrator.
+•	Confirm that traffic now: 
+o	Traverses SD-WAN tunnels
+o	Is optimized and monitored
+o	Uses correct overlays and path control
+Step 7: Monitor and Audit
+•	Set up alerts for tunnel bypass detection.
+•	Periodically audit: 
+o	Routing tables on external devices
+o	Firewall rules
+o	Flow paths in Orchestrator
+Step 8: Document Changes
+•	Record all routing and policy updates in your network change log.
+•	Include: 
+o	Devices affected
+o	Justification for changes
+o	Verification steps
+  </pre>
+</div></body>
+</html>

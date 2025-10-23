@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2. Tunnel not built between regions</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;color:#0f1724;padding:20px}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>2. Tunnel not built between regions</h1>
+  <h2>Cause</h2>
+  <p>Devices assigned to different regions without a bridge</p>
+  <h2>Solution</h2>
+  <p>Use a hub site to interconnect regions</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Verify Tunnel Status
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Tunnels.
+•	Check if tunnels between the affected appliances are listed or showing as Down/Not Established.
+Step 2: Confirm Region Assignment
+•	Go to Configuration > Deployment > Regions.
+•	Identify the regions assigned to each appliance.
+•	Confirm that the appliances are in different regions (e.g., Region A and Region B).
+Step 3: Check for Inter-Region Connectivity
+•	In Silver Peak, tunnels are not automatically built between appliances in different regions unless a bridge (hub site) is configured.
+•	Confirm whether a hub site exists that connects both regions.
+Step 4: Designate a Hub Site
+•	Choose a site (typically a data center or HQ) with high availability and bandwidth to act as the hub.
+•	Go to Configuration > Deployment > Regions.
+•	Edit the region settings to assign the hub site to both Region A and Region B.
+Step 5: Configure Hub Site Routing
+•	Ensure the hub appliance has WAN interfaces that can reach both regions.
+•	Configure static routes or dynamic routing protocols (e.g., OSPF/BGP) to allow traffic between regions via the hub.
+Step 6: Validate Tunnel Creation
+•	After configuration, go back to Monitor > Tunnels.
+•	Confirm that tunnels are now established between: 
+o	Region A appliance ↔ Hub site
+o	Region B appliance ↔ Hub site
+Step 7: Test Inter-Region Traffic
+•	Use ping or traceroute from an appliance in Region A to one in Region B.
+•	Confirm traffic is routed through the hub site.
+•	Optionally, use Flow Monitoring to visualize the traffic path.
+Step 8: Document and Monitor
+•	Document the hub configuration and region assignments.
+•	Set up alerts for tunnel status changes under Monitor > Alerts.
+•	Periodically review tunnel health and performance.
+  </pre>
+</div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide Troubleshooting Silver Peak — Índice</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; background:#f3f6fb; color:#0f1724; margin:0; padding:20px; }
+  .wrap { max-width:1100px; margin:20px auto; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  h1 { margin:0; font-size:24px; color:#0b5cff; }
+  .controls { margin-top:12px; display:flex; gap:8px; width:100%; }
+  input[type="text"] { flex:1; padding:10px 12px; font-size:15px; border-radius:8px; border:1px solid #dbe7ff; background:#fff; }
+  button { padding:10px 12px; border-radius:8px; border:0; background:#0b5cff; color:#fff; cursor:pointer; }
+  .index-box { margin-top:18px; background:#fff; padding:18px; border-radius:12px; box-shadow:0 6px 18px rgba(11,92,255,0.06); }
+  ul.index { list-style:none; padding-left:0; margin:0; columns:2; column-gap:40px; }
+  ul.index li { margin:8px 0; }
+  a.issue { color:#0b5cff; text-decoration:none; font-weight:600; }
+  footer { margin-top:18px; font-size:13px; color:#475569; text-align:center; }
+  @media(max-width:780px){ ul.index{columns:1;} header{flex-direction:column;align-items:flex-start;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Guide Troubleshooting Silver Peak (Issues 1 & 68)</h1>
+      <div style="color:#475569;font-size:13px">Index with Quick Search / click any title to open its page.</div>
+    </div>
+    <div style="text-align:right">
+      <a href="#index" class="btn" style="background:#0b5cff;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none">Quick Index</a>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input id="search" type="text" placeholder="Search by number, title, or keyword (e.g. 'tunnel', 'MPLS', 'Boost')">
+    <button id="reset">Reset</button>
+  </div>
+
+  <div class="index-box" id="index">
+    <ul class="index" id="list">
+      <!-- Lista generada estática con 68 items -->
+      <li><a class="issue" href="issue1.html">1. Step-by-Step: Enable a Disabled Interface in Silver Peak Unity Orchestrator</a></li>
+      <li><a class="issue" href="issue2.html">2. Tunnel not built between regions</a></li>
+      <li><a class="issue" href="issue3.html">3. Tunnel blocked by exception</a></li>
+      <li><a class="issue" href="issue4.html">4. MPLS tunnel not forming</a></li>
+      <li><a class="issue" href="issue5.html">5. Alarms without visible impact</a></li>
+      <li><a class="issue" href="issue6.html">6. Mass tunnel outage</a></li>
+      <li><a class="issue" href="issue7.html">7. Tunnel excluded by policy</a></li>
+      <li><a class="issue" href="issue8.html">8. MPLS link down</a></li>
+      <li><a class="issue" href="issue9.html">9. Unexpected reboot</a></li>
+      <li><a class="issue" href="issue10.html">10. Return traffic not via tunnel</a></li>
+      <li><a class="issue" href="issue11.html">11. One-way traffic flow</a></li>
+      <li><a class="issue" href="issue12.html">12. Optimization lost (asymmetry)</a></li>
+      <li><a class="issue" href="issue13.html">13. Tunnel fails due to custom config</a></li>
+      <li><a class="issue" href="issue14.html">14. Missing internal routes</a></li>
+      <li><a class="issue" href="issue15.html">15. Poor internet routing decision</a></li>
+      <li><a class="issue" href="issue16.html">16. Poor local/IPsec traffic handling</a></li>
+      <li><a class="issue" href="issue17.html">17. Tunnel fails due to custom config (duplicate)</a></li>
+      <li><a class="issue" href="issue18.html">18. Internal subnets not routing</a></li>
+      <li><a class="issue" href="issue19.html">19. Unreliable local internet traffic</a></li>
+      <li><a class="issue" href="issue20.html">20. Misprioritized routes</a></li>
+      <li><a class="issue" href="issue21.html">21. Asymmetric traffic</a></li>
+      <li><a class="issue" href="issue22.html">22. Low WAN performance</a></li>
+      <li><a class="issue" href="issue23.html">23. Packet loss or high jitter</a></li>
+      <li><a class="issue" href="issue24.html">24. Unoptimized traffic</a></li>
+      <li><a class="issue" href="issue25.html">25. Boost limitations</a></li>
+      <li><a class="issue" href="issue26.html">26. Link congestion</a></li>
+      <li><a class="issue" href="issue27.html">27. Poor tunnel quality, no alerts</a></li>
+      <li><a class="issue" href="issue28.html">28. Traffic bypassing SD-WAN tunnels</a></li>
+      <li><a class="issue" href="issue29.html">29. Asymmetric flows</a></li>
+      <li><a class="issue" href="issue30.html">30. Incorrect overlay</a></li>
+      <li><a class="issue" href="issue31.html">31. Routing issues</a></li>
+      <li><a class="issue" href="issue32.html">32. ACLs blocking traffic</a></li>
+      <li><a class="issue" href="issue33.html">33. Performance issues (mixed)</a></li>
+      <li><a class="issue" href="issue34.html">34. Flow and routing variations</a></li>
+      <li><a class="issue" href="issue35.html">35. WAN bandwidth misused</a></li>
+      <li><a class="issue" href="issue36.html">36. Boost not applied</a></li>
+      <li><a class="issue" href="issue37.html">37. Software update failure</a></li>
+      <li><a class="issue" href="issue38.html">38. Backup/restore fails</a></li>
+      <li><a class="issue" href="issue39.html">39. Frequent reboots</a></li>
+      <li><a class="issue" href="issue40.html">40. Authentication issues</a></li>
+      <li><a class="issue" href="issue41.html">41. Device Communication Issues / Appliance fails to communicate with Orchestrator</a></li>
+      <li><a class="issue" href="issue42.html">42. Licensing or Activation Failures / Device does not activate or shows as unlicensed</a></li>
+      <li><a class="issue" href="issue43.html">43. Configuration Sync Issues / Changes not reflected on the appliance</a></li>
+      <li><a class="issue" href="issue44.html">44. Tunnel Establishment Failures / IPsec tunnels fail to establish</a></li>
+      <li><a class="issue" href="issue45.html">45. Software Version Mismatch</a></li>
+      <li><a class="issue" href="issue46.html">46. Duplex / Speed Mismatch</a></li>
+      <li><a class="issue" href="issue47.html">47. MTU Issues</a></li>
+      <li><a class="issue" href="issue48.html">48. VLAN Tagging Misconfiguration</a></li>
+      <li><a class="issue" href="issue49.html">49. Incorrect Interface Mapping</a></li>
+      <li><a class="issue" href="issue50.html">50. DNS Resolution Failures</a></li>
+      <li><a class="issue" href="issue51.html">51. Firewall or NAT Blocking</a></li>
+      <li><a class="issue" href="issue52.html">52. Time Sync Issues (NTP)</a></li>
+      <li><a class="issue" href="issue53.html">53. Routing Table Conflicts</a></li>
+      <li><a class="issue" href="issue54.html">54. Application not showing up in Orchestrator</a></li>
+      <li><a class="issue" href="issue55.html">55. Orchestrator Authentication or Token Error</a></li>
+      <li><a class="issue" href="issue56.html">56. ZTP (Zero Touch Provisioning) Fails</a></li>
+      <li><a class="issue" href="issue57.html">57. WAN Link not coming Up</a></li>
+      <li><a class="issue" href="issue58.html">58. Underlay connectivity/reachability problems</a></li>
+      <li><a class="issue" href="issue59.html">59. Tunnel Flapping</a></li>
+      <li><a class="issue" href="issue60.html">60. Latency & Jitter / Poor performance for real-time apps</a></li>
+      <li><a class="issue" href="issue61.html">61. Underlay Tunnel Failures / ISP tunnels fail intermittently</a></li>
+      <li><a class="issue" href="issue62.html">62. Misconfigured Policies / Incorrect Routing or Traffic Prioritization</a></li>
+      <li><a class="issue" href="issue63.html">63. Firmware Bugs / Unexpected Behavior After Updates</a></li>
+      <li><a class="issue" href="issue64.html">64. HA Orchestrator Sync Issues / Failover Doesn’t Trigger</a></li>
+      <li><a class="issue" href="issue65.html">65. SNMP Output Truncation / Serial Numbers or Metrics Missing</a></li>
+      <li><a class="issue" href="issue66.html">66. CG-NAT to CG-NAT Tunnel Failure</a></li>
+      <li><a class="issue" href="issue67.html">67. Tunnel Key Mismatch / Tunnel Packets Seen Only One-Way</a></li>
+      <li><a class="issue" href="issue68.html">68. Flow Template Misinterpretation / Incorrect Traffic Classification</a></li>
+    </ul>
+  </div>
+
+  <footer>Creado a partir del contenido proporcionado. Guarda cada archivo y comprime la carpeta si deseas un ZIP.</footer>
+</div>
+
+<script>
+  const input = document.getElementById('search');
+  const resetBtn = document.getElementById('reset');
+  const list = document.getElementById('list');
+  const items = Array.from(list.querySelectorAll('li'));
+
+  function filter(q) {
+    const s = (q || '').trim().toLowerCase();
+    items.forEach(li => {
+      const text = li.textContent.toLowerCase();
+      li.style.display = text.includes(s) ? '' : 'none';
+    });
+  }
+
+  input.addEventListener('input', e => filter(e.target.value));
+  resetBtn.addEventListener('click', () => { input.value=''; filter(''); input.focus(); });
+</script>
+</body>
+</html>

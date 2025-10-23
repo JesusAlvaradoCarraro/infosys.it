@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8. MPLS link down</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;color:#0f1724;padding:20px}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>8. MPLS link down</h1>
+  <h2>Cause</h2>
+  <p>Provider or physical link failure</p>
+  <h2>Solution</h2>
+  <p>Review tunnels, run diagnostics script, contact ISP</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Confirm Link Status
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Interfaces.
+•	Check the MPLS WAN interface status: 
+o	Is it Down, Flapping, or showing errors?
+o	Note the interface name, IP, and label.
+Step 2: Review Tunnel Impact
+•	Go to Monitor > Tunnels.
+•	Filter by tunnels using the MPLS label.
+•	Identify which tunnels are down or degraded due to the link issue.
+Step 3: Run Diagnostics Script
+•	On the affected appliance, access the CLI or use Orchestrator > Tools > Diagnostics.
+•	Run basic connectivity tests: 
+Once you are in the Shell:
+ping <MPLS gateway IP>
+traceroute <remote peer IP>
+show interface <interface-name>
+show tunnel status
+•	Check for: 
+o	No response from gateway
+o	High latency or packet loss
+o	Interface errors or CRC mismatches
+Step 4: Check Physical Layer
+•	If onsite access is available: 
+o	Inspect cabling, SFPs, and port LEDs.
+o	Ensure the interface is physically connected and powered.
+•	If remote: 
+o	Ask onsite personnel to verify physical connectivity.
+Step 5: Review Appliance Logs
+•	Go to Monitor > Events or Appliance > Logs.
+•	Look for: 
+o	Interface down/up events
+o	Tunnel teardown logs
+o	Routing changes or failover triggers
+Step 6: Contact ISP
+•	Gather the following before contacting: 
+o	Interface name and IP
+o	Timestamp of failure
+o	Diagnostics output
+o	Affected sites and tunnels
+•	Contact the ISP and request: 
+o	Line test
+o	Status of the circuit
+o	Estimated time to resolution
+Step 7: Implement Temporary Failover (if available)
+•	If a secondary WAN link exists: 
+o	Ensure Business Intent Overlays (BIOs) are configured to reroute traffic.
+o	Validate that traffic is flowing over the backup path.
+o	Monitor performance under Monitor > Flows.
+Step 8: Monitor Recovery
+•	Once ISP resolves the issue: 
+o	Confirm interface status is Up.
+o	Verify tunnel re-establishment.
+o	Check routing convergence and application performance.
+Step 9: Document and Prevent
+•	Record the incident in your network operations log.
+•	Consider: 
+o	Link monitoring alerts
+o	Redundant paths
+o	ISP SLAs and escalation procedures
+  </pre>
+</div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>41. Device Communication Issues</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>41. Device Communication Issues – Appliance fails to communicate with Orchestrator</h1>
+  <h2>Cause</h2>
+  <p>Incorrect DNS or gateway settings, firewall blocking required ports, or no internet connectivity</p>
+  <h2>Solution</h2>
+  <p>Verify network settings, ensure required ports are open, and check connectivity</p>
+  <h2>Step-by-Step Troubleshooting: Appliance Communication with Orchestrator</h2>
+  <pre>
+Step 1: Confirm Communication Failure
+•	In Unity Orchestrator: 
+o	Check appliance status (offline, unreachable)
+•	From the appliance CLI: 
+show orchestrator-connection
+Step 2: Verify DNS and Gateway Settings
+•	Run the next in the command line: 
+show ip route
+show dns
+show interface
+Show more lines:
+•	Confirm: 
+o	Default gateway is reachable
+o	DNS servers are correctly configured
+o	Appliance can resolve Orchestrator’s FQDN
+Step 3: Test Internet Connectivity
+•	From CLI: 
+ping 8.8.8.8
+ping <orchestrator-FQDN>
+Show more lines: 
+•	If ping fails: 
+o	Check upstream connectivity
+o	Validate WAN interface status
+Step 4: Check Required Ports
+•	Ensure the following ports are open between appliance and Orchestrator: 
+o	TCP 443 (HTTPS for management)
+o	UDP 1194 (OpenVPN tunnel)
+•	On firewall: 
+o	Confirm rules allow outbound traffic from appliance
+o	No NAT or inspection interfering with VPN traffic
+Step 5: Validate Orchestrator IP/FQDN
+•	In appliance configuration: 
+show orchestrator
+Show more lines:
+•	Confirm correct IP or FQDN is set
+•	If using FQDN, ensure DNS resolution works
+Step 6: Restart Orchestrator Connection
+•	From CLI: 
+orchestrator restart
+•	Or reboot appliance if needed
+Step 7: Monitor Logs for Connection Attempts
+•	Check this out in the command line: 
+show log orchestrator
+Show more lines:
+•	Look for: 
+o	Connection attempts
+o	Authentication errors
+o	Tunnel establishment failures
+Step 8: Validate Certificates (if applicable)
+•	If using secure connection: 
+o	Check SSL certificates
+o	Ensure they are valid and trusted
+Step 9: Document and Confirm Resolution
+•	Record: 
+o	Network settings
+o	Firewall rules
+o	Any changes made
+•	Confirm appliance shows as “Connected” in Orchestrator
+  </pre>
+</div>
+</body>
+</html>

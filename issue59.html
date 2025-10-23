@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>59. Tunnel Flapping</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+    .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+    pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+    h1{color:#0b5cff}
+  </style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>59. Tunnel Flapping</h1>
+  <h2>Cause</h2>
+  <p>Misconfigured keep-alive timers, NAT traversal issues, firmware bugs</p>
+  <h2>Solution</h2>
+  <p>Switch to IPsec UDP, adjust tunnel keep-alive settings, update firmware</p>
+  <h2>Step-by-Step Troubleshooting: Tunnel Flapping</h2>
+  <pre>
+Step 1: Confirm Tunnel Flapping Behavior
+•	In Unity Orchestrator or CLI: 
+show tunnels
+show tunnel statistics
+Show more lines
+•	Look for: 
+o	Frequent tunnel state changes (Up → Down → Up)
+o	Latency/jitter spikes
+o	Packet loss or retransmissions
+
+Step 2: Review Tunnel Keep-Alive Settings
+•	In Orchestrator: 
+o	Go to Configuration → Tunnels
+o	Check Quiescent Tunnel Keep-Alive Time 
+	Default is often 60 seconds; try reducing to 1 second for faster detection [reddit.com]
+•	Apply changes and monitor behavior
+
+Step 3: Switch to IPsec UDP Mode
+•	If using IPsec over ESP (IP protocol 50), NAT devices may interfere
+•	Change tunnel mode to IPsec over UDP: 
+o	Uses UDP 500/4500 for NAT traversal
+o	More reliable across firewalls and NAT devices [reddit.com]
+•	In Orchestrator: 
+o	Modify tunnel settings to enable IPsec UDP encapsulation
+
+Step 4: Check NAT and Firewall Rules
+•	Ensure the following ports are open: 
+Protocol	Port	Purpose
+UDP	500	IKE (IPsec)
+UDP	4500	NAT Traversal
+UDP	41641	Silver Peak tunnel encapsulation (default)
+•	Avoid double NAT scenarios and ensure 1:1 NAT mappings if applicable
+
+Step 5: Disable IPsec Anti-Replay Window (if needed)
+•	Some users report improved stability by disabling this feature [reddit.com]
+•	From CLI: 
+configure terminal
+ipsec anti-replay disable
+
+Show more lines
+
+Step 6: Update Firmware
+•	Firmware bugs can cause tunnel instability
+•	Upgrade to the latest stable version (e.g., 8.1.7.16 or newer if available) [reddit.com]
+•	In Orchestrator: 
+o	Go to Maintenance → Software Updates
+o	Apply update to affected appliances
+
+Step 7: Monitor Tunnel Stability
+•	After changes: 
+o	Use Live View and Alarms in Orchestrator
+o	Confirm tunnel uptime and performance metrics
+
+Step 8: Document Configuration
+•	Record: 
+o	Tunnel mode (UDP/ESP)
+o	Keep-alive settings
+o	Firmware version
+o	NAT/firewall adjustments
+  </pre>
+</div>
+</body>
+</html>

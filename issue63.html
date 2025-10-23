@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>63. Firmware Bugs</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+    .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+    pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+    h1{color:#0b5cff}
+  </style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>63. Firmware Bugs</h1>
+  <h2>Cause</h2>
+  <p>Bugs in new releases</p>
+  <h2>Solution</h2>
+  <p>Avoid bleeding-edge versions, use GA (Generally Available) firmware only</p>
+  <h2>Step-by-Step Troubleshooting & Prevention</h2>
+  <pre>
+Step 1: Identify Symptoms Post-Upgrade
+•	Tunnel instability, routing anomalies, appliance crashes, performance degradation
+•	Use Orchestrator → Monitoring → Alarms & Events
+
+Step 2: Confirm Firmware Version
+•	Appliances → Appliance Details → ECOS version
+•	Compare with release notes (GA or early release)
+
+Step 3: Review Known Issues
+•	Aruba SD-WAN Release Notes
+•	User forums and Reddit for reported bugs
+
+Step 4: Roll Back Firmware (if needed)
+•	Open TAC case
+•	Request rollback to last stable GA
+•	Use Orchestrator → Maintenance → Software Upgrade
+
+Step 5: Switch to GA Firmware Strategy
+•	Avoid Early Access, Beta, Hotfix-only builds
+•	Stick to GA releases validated by TAC
+
+Step 6: Test Firmware in Staging Before Production
+•	Create test appliance group
+•	Apply upgrades first to test group; monitor 1–2 weeks
+
+Step 7: Enable Firmware Notifications
+•	Orchestrator → Administration → Notifications
+•	Subscribe to firmware release alerts and advisories
+
+Step 8: Document Firmware Strategy
+•	Maintain lifecycle policy, define upgrade windows, include rollback procedures, track history per site/appliance
+  </pre>
+</div>
+</body>
+</html>
+

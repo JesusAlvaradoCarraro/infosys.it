@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32. ACLs blocking traffic</title>
+<style>
+body {font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} 
+.card {max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} 
+a.back {display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} 
+pre {background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} 
+h1 {color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>32. ACLs blocking traffic</h1>
+  <h2>Cause</h2>
+  <p>Restrictive firewall or zone rules</p>
+  <h2>Solution</h2>
+  <p>Allow expected traffic in ACL/firewall rules</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Blocked Traffic
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Flows or Monitor > Applications.
+•	Look for traffic that: 
+o	Is not reaching its destination
+o	Is dropped or denied
+o	Shows no return flow
+•	Note the source/destination IPs, application type, and interface used.
+Step 2: Review Security Policies and ACLs
+•	Go to Configuration > Deployment > Security Policies or Firewall Rules.
+•	Check: 
+o	Inbound and outbound rules on LAN and WAN interfaces
+o	Zone-based policies
+o	Implicit deny rules at the end of rule sets
+•	Look for rules that may be: 
+o	Too restrictive
+o	Missing expected allow entries
+o	Unidirectional
+Step 3: Validate Zone Assignments
+•	Navigate to Configuration > Deployment > Zones.
+•	Confirm that: 
+o	Interfaces are assigned to the correct security zones
+o	Policies between zones allow expected traffic types
+o	No zone isolation is unintentionally blocking traffic
+Step 4: Adjust ACLs or Firewall Rules
+•	Add or modify rules to: 
+o	Allow traffic between trusted zones
+o	Permit specific applications, ports, or protocols
+o	Ensure bidirectional communication
+•	Example rule: 
+o	Allow TCP from LAN zone to WAN zone on port 443 (HTTPS)
+Step 5: Test Traffic Flow
+•	Use ping, traceroute, or application testing to verify connectivity.
+•	Confirm that traffic is now: 
+o	Allowed through the firewall
+o	Visible in flow monitoring
+o	Returning symmetrically
+Step 6: Monitor and Alert
+•	Set up alerts for denied traffic under Monitor > Alerts.
+•	Enable logging for dropped packets to catch future ACL issues.
+Step 7: Document and Audit
+•	Record ACL changes in your network change log.
+•	Periodically audit: 
+o	Firewall rules
+o	Zone configurations
+o	Traffic logs
+  </pre>
+</div>
+</body>
+</html>

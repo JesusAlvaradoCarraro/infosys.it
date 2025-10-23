@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>49. Incorrect Interface Mapping – Traffic not routed correctly, tunnel issues</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>49. Incorrect Interface Mapping – Traffic not routed correctly, tunnel issues</h1>
+  <h2>Cause</h2>
+  <p>LAN/WAN interfaces mapped incorrectly in Orchestrator</p>
+  <h2>Solution</h2>
+  <p>Double-check interface roles and mappings in the device configuration</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Symptoms
+•	Traffic not reaching destination
+•	Tunnel establishment failures
+•	Routing inconsistencies or dropped flows
+
+Step 2: Review Interface Role Assignments in Orchestrator
+•	Go to Configuration → Networking → Interfaces
+•	Check each interface’s role: 
+o	LAN: Should connect to internal network
+o	WAN: Should connect to external network or service provider
+
+Step 3: Validate Physical Connectivity
+•	Confirm: 
+o	LAN interfaces are connected to switches or internal routers
+o	WAN interfaces are connected to ISP or external routers
+•	Use CLI: 
+show interface status
+Show more lines
+
+Step 4: Check IP Addressing and Subnet Assignments
+•	Ensure: 
+o	LAN interfaces have internal IPs
+o	WAN interfaces have public or provider-assigned IPs
+•	Run the next: 
+show ip interface brief
+Show more lines
+
+Step 5: Verify Routing Table
+•	Run the next: 
+show route
+Show more lines
+•	Confirm routes are learned and advertised correctly based on interface roles
+
+Step 6: Inspect Tunnel Bindings
+•	In Orchestrator: 
+o	Go to Configuration → Tunnels
+o	Confirm tunnels are bound to correct WAN interfaces
+•	Mismapped interfaces can prevent tunnel negotiation
+
+Step 7: Correct Interface Mapping
+•	In Orchestrator: 
+o	Reassign interface roles if needed
+o	Save and apply changes
+•	From CLI: 
+configure terminal
+interface <interface-name>
+role <lan|wan>
+Show more lines
+
+Step 8: Restart Interfaces or Appliance
+•	Restart affected interfaces: 
+interface restart <interface-name>
+Show more lines
+•	Or reboot appliance to apply changes cleanly
+
+Step 9: Monitor Traffic Flow and Tunnel Status
+•	Use Orchestrator’s real-time monitoring tools
+•	Confirm: 
+o	Traffic is flowing correctly
+o	Tunnels are up and stable
+
+Step 10: Document Configuration
+•	Record: 
+o	Interface roles and IPs
+o	Tunnel bindings
+o	Any changes made
+  </pre>
+</div>
+</body>
+</html>

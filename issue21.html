@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>21. Asymmetric traffic</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body><div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>21. Asymmetric traffic</h1>
+  <h2>Cause</h2>
+  <p>Routing, policy, or firewall misconfiguration</p>
+  <h2>Solution</h2>
+  <p>Review and fix for symmetric flow</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Asymmetric Flow
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Flows.
+•	Locate flows where forward and return paths differ.
+•	Note the source/destination IPs, application, and path used in each direction.
+Step 2: Check Routing Tables
+•	On both source and destination appliances, run: 
+show ip route
+Show more lines:
+•	Confirm that both ends have consistent routes to each other.
+•	Look for: 
+o	Different next-hops
+o	Missing return routes
+o	Metric or administrative distance mismatches
+Step 3: Review Tunnel Policies
+•	Go to Configuration > Deployment > Tunnel Policies.
+•	Ensure tunnels are allowed bidirectionally between the involved appliances.
+•	Check for any exceptions or exclusions that might block return traffic.
+Step 4: Inspect Business Intent Overlays (BIOs)
+•	Navigate to Configuration > Deployment > BIOs.
+•	Confirm that the overlay: 
+o	Supports bidirectional traffic
+o	Has consistent path preferences for both directions
+o	Is not enforcing asymmetric routing due to link scoring or failover logic
+Step 5: Check Firewall Rules
+•	Go to Configuration > Security Policies or Firewall Settings.
+•	Review rules on both appliances: 
+o	Ensure return traffic is allowed
+o	Look for unidirectional rules or implicit denies
+o	Confirm stateful inspection is functioning properly
+Step 6: Validate Interface and Label Configuration
+•	Go to Monitor > Interfaces.
+•	Ensure WAN and LAN interfaces are: 
+o	Correctly labeled
+o	Mapped to the right zones
+o	Not misclassified, which could affect routing decisions
+Step 7: Use Packet Capture for Verification
+•	Use Orchestrator > Tools > Packet Capture on both ends.
+•	Capture traffic for the affected flow.
+•	Confirm whether return packets: 
+o	Arrive but are dropped
+o	Take a different path
+o	Never reach the appliance
+Step 8: Fix Routing or Policy Misconfigurations
+•	Adjust routing tables to ensure symmetry.
+•	Modify BIOs or tunnel policies to enforce consistent paths.
+•	Update firewall rules to allow bidirectional traffic.
+Step 9: Test and Monitor
+•	Use ping and traceroute from both ends to confirm symmetric flow.
+•	Monitor under Monitor > Flows to validate performance and path consistency.
+Step 10: Document and Audit
+•	Record the changes in your network change log.
+•	Periodically audit: 
+o	Routing tables
+o	Firewall rules
+o	BIO configurations
+o	Tunnel policies
+  </pre>
+</div></body>
+</html>

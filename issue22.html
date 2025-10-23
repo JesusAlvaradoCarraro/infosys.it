@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>22. Low WAN performance</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body><div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>22. Low WAN performance</h1>
+  <h2>Cause</h2>
+  <p>Misconfigured bandwidth</p>
+  <h2>Solution</h2>
+  <p>Set correct bandwidth in deployment settings</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Performance Symptoms
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Interfaces and Monitor > Flows.
+•	Look for: 
+o	High latency
+o	Packet loss
+o	Low throughput
+o	Congestion indicators on WAN interfaces
+Step 2: Review Configured Bandwidth
+•	Go to Configuration > Deployment > Appliances > WAN Interfaces.
+•	Check the configured bandwidth for each WAN link.
+•	Compare against: 
+o	Actual ISP-provided bandwidth
+o	Speed test results
+o	Contracted service levels
+Step 3: Run Bandwidth Tests
+•	Use Silver Peak’s built-in bandwidth testing tools or external tools (e.g., iPerf, speedtest).
+•	Validate: 
+o	Upload and download speeds
+o	Consistency across time
+o	Performance during peak hours
+Step 4: Adjust Bandwidth Settings
+•	In Orchestrator: 
+o	Navigate to Configuration > Deployment > Interfaces.
+o	Select the WAN interface and update the bandwidth value to match actual capacity.
+o	Ensure values are set in Mbps or Gbps correctly.
+•	Save and apply the changes.
+Step 5: Validate Path Control Behavior
+•	Go to Configuration > Deployment > Business Intent Overlays (BIOs).
+•	Confirm that path selection logic is based on accurate bandwidth metrics.
+•	Ensure load balancing, failover, and traffic shaping are functioning as expected.
+Step 6: Monitor Performance Post-Change
+•	Return to Monitor > Interfaces and Monitor > Flows.
+•	Observe: 
+o	Improved throughput
+o	Reduced latency
+o	Balanced traffic distribution
+Step 7: Document and Audit
+•	Record the bandwidth adjustment in your network change log.
+•	Periodically audit: 
+o	WAN interface settings
+o	Bandwidth usage reports
+o	BIO performance metrics
+  </pre>
+</div></body>
+</html>

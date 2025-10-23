@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>65. SNMP Output Truncation</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+    .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+    pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+    h1{color:#0b5cff}
+  </style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>65. SNMP Output Truncation</h1>
+  <h2>Cause</h2>
+  <p>SNMP Template Misconfiguration</p>
+  <h2>Solution</h2>
+  <p>Update SNMP templates, use certified device profiles</p>
+  <h2>Step-by-Step Troubleshooting</h2>
+  <pre>
+Step 1: Confirm SNMP Output Issue
+•	Use SNMP browser or monitoring tool (SolarWinds, PRTG, LibreNMS)
+•	Check missing serial numbers, incomplete metrics, truncated responses
+
+Step 2: Validate SNMP Template Configuration
+•	Orchestrator GUI → Configuration → Templates → SNMP Template
+•	Enable SNMP, enable SNMP Traps, confirm Trap Community String
+
+Step 3: Check SNMP Version Settings
+•	v1/v2: verify read-only community string
+•	v3: username, SHA-1 auth password (≥20), AES-128 privacy password (≥20), user enabled
+
+Step 4: Review Trap Receiver Configuration
+•	Confirm trap receivers IPs and ports; up to 3 per appliance
+
+Step 5: Load Correct MIB Files
+•	Download Aruba standard/proprietary MIBs; load into SNMP browser
+
+Step 6: Apply Certified Device Profiles
+•	Use Aruba-certified SNMP profiles
+
+Step 7: Push Template to Appliances
+•	Apply updated template (Replace, not Merge)
+
+Step 8: Test SNMP Output Again
+•	Confirm serial numbers and metrics visible, traps received correctly
+
+Step 9: Document and Monitor
+•	Record template settings, trap IPs, SNMP version and credentials
+•	Set up alerts for SNMP failures
+  </pre>
+</div>
+</body>
+</html>

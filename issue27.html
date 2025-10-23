@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>27. Poor tunnel quality, no alerts</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body><div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>27. Poor tunnel quality, no alerts</h1>
+  <h2>Cause</h2>
+  <p>Incorrect monitoring thresholds</p>
+  <h2>Solution</h2>
+  <p>Adjust thresholds and enable critical alerts</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Affected Tunnels
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Tunnels.
+•	Look for tunnels with: 
+o	High latency
+o	Packet loss
+o	Jitter
+o	But no active alerts or warnings
+Step 2: Review Current Alert Thresholds
+•	Go to Configuration > Monitoring > Alerts.
+•	Check thresholds for: 
+o	Latency
+o	Jitter
+o	Packet loss
+o	Tunnel down
+•	Compare current values against real-world performance expectations and SLA requirements.
+Step 3: Adjust Thresholds for Sensitivity
+•	Modify thresholds to ensure alerts trigger when performance degrades: 
+o	Example: 
+	Latency > 150ms
+	Jitter > 30ms
+	Packet loss > 2%
+•	Save and apply the updated alert configuration.
+Step 4: Enable Critical Alerts
+•	Ensure alerts are: 
+o	Enabled for all critical tunnels
+o	Set to appropriate severity levels (e.g., warning, critical)
+o	Configured to notify via email, SNMP, or syslog
+•	Go to Configuration > Notifications to verify alert delivery settings.
+Step 5: Test Alert Functionality
+•	Simulate degraded tunnel conditions (if possible) or use test thresholds.
+•	Confirm that alerts are: 
+o	Triggered
+o	Logged
+o	Delivered to the appropriate recipients
+Step 6: Monitor Tunnel Quality Continuously
+•	Use Monitor > Link Quality and Monitor > Tunnel Performance.
+•	Track: 
+o	Historical trends
+o	Recurring issues
+o	Time-of-day patterns
+Step 7: Document and Audit
+•	Record threshold changes and alert configurations in your network change log.
+•	Periodically audit: 
+o	Alert effectiveness
+o	Tunnel performance
+o	Notification delivery
+  </pre>
+</div></body>
+</html>

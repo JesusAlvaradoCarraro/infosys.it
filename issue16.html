@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>16. Poor local/IPsec traffic handling</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>16. Poor local/IPsec traffic handling</h1>
+  <h2>Cause</h2>
+  <p>Missing fallback or QoS policies</p>
+  <h2>Solution</h2>
+  <p>Use simple default policies, avoid overcustomization</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Affected Traffic
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Flows or Applications.
+•	Filter for local traffic (LAN-to-LAN) and IPsec flows.
+•	Look for signs of poor handling: 
+o	High latency
+o	Packet loss
+o	Jitter
+o	Dropped sessions
+Step 2: Review Business Intent Overlays (BIOs)
+•	Go to Configuration > Deployment > Business Intent Overlays.
+•	Check overlays applied to: 
+o	Local traffic
+o	IPsec traffic
+•	Look for: 
+o	Missing fallback paths
+o	Overly complex path preferences
+o	QoS settings not applied
+Step 3: Check QoS and Shaping Policies
+•	Navigate to Configuration > Deployment > QoS Policies.
+•	Confirm that: 
+o	QoS classes are defined for IPsec and local traffic.
+o	Bandwidth shaping is not overly restrictive.
+o	Priority levels are appropriate for the traffic type.
+Step 4: Simplify Overlays and Policies
+•	If overlays are too granular or conflicting: 
+o	Consolidate into default overlays for local and IPsec traffic.
+o	Avoid excessive custom rules unless required by business logic.
+•	Example: Create a default fallback overlay with: 
+o	Path preference: Any available
+o	QoS: Medium or High
+o	No tunnel exclusion
+Step 5: Validate IPsec Tunnel Configuration
+•	Go to Configuration > Deployment > Tunnels.
+•	Check IPsec tunnel settings: 
+o	Encryption parameters
+o	Peer IPs
+o	Routing
+•	Ensure tunnels are up and stable.
+Step 6: Monitor Interface and Tunnel Health
+•	Navigate to Monitor > Interfaces and Monitor > Tunnels.
+•	Check: 
+o	Interface errors
+o	Tunnel latency and loss
+o	Bandwidth utilization
+Step 7: Test Traffic Performance
+•	Use ping, iperf, or application-level tests to validate improvements.
+•	Confirm that traffic is now: 
+o	Stable
+o	Optimized
+o	Correctly prioritized
+Step 8: Document and Audit
+•	Record policy changes and overlay simplifications.
+•	Periodically audit: 
+o	BIOs
+o	QoS policies
+o	Tunnel configurations
+•	Set up alerts for QoS violations or IPsec tunnel drops.
+  </pre>
+</div>
+</body>
+</html>

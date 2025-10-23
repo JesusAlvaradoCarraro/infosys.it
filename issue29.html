@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>29. Asymmetric flows</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body><div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>29. Asymmetric flows</h1>
+  <h2>Cause</h2>
+  <p>Misconfigured routing or tunnel behavior</p>
+  <h2>Solution</h2>
+  <p>Use traceroute to validate, fix for symmetry</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Asymmetric Traffic
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Flows.
+•	Look for flows where: 
+o	Forward and return paths differ
+o	Tunnel usage is inconsistent
+o	Performance issues like packet loss or latency are present
+Step 2: Use Traceroute to Validate Path
+•	From both endpoints (source and destination), run the next in the command line: 
+traceroute <peer IP>
+
+Show more lines:
+•	Compare the forward and return paths: 
+o	Are they going through different WAN links?
+o	Is one path bypassing the SD-WAN tunnel?
+Step 3: Check Routing Tables
+•	On both EdgeConnect appliances, run the next: 
+show ip route
+Show more lines:
+•	Confirm that: 
+o	Routes to the peer subnet exist
+o	Next-hop IPs are consistent
+o	No conflicting static or dynamic routes are causing divergence
+Step 4: Review Tunnel Policies
+•	Go to Configuration > Deployment > Tunnel Policies.
+•	Ensure: 
+o	Tunnels are allowed bidirectionally
+o	No exceptions are blocking return traffic
+o	Tunnel parameters are symmetric across both ends
+Step 5: Inspect Business Intent Overlays (BIOs)
+•	Navigate to Configuration > Deployment > BIOs.
+•	Confirm that: 
+o	The overlay supports symmetric routing
+o	Path preferences are aligned for both directions
+o	No failover or path control logic is forcing asymmetry
+Step 6: Check Firewall and ACLs
+•	Review Security Policies on both appliances.
+•	Ensure: 
+o	Return traffic is not blocked
+o	Stateful inspection is enabled
+o	No unidirectional rules are interfering
+Step 7: Fix Routing or Tunnel Behavior
+•	Adjust routing tables to ensure symmetry.
+•	Modify BIOs or tunnel policies to enforce consistent paths.
+•	Update firewall rules to allow bidirectional traffic.
+Step 8: Test and Monitor
+•	Re-run traceroute from both ends.
+•	Confirm that traffic now follows the same path in both directions.
+•	Monitor under Monitor > Flows for performance and path consistency.
+Step 9: Document and Audit
+•	Record all changes in your network change log.
+•	Periodically audit: 
+o	Routing tables
+o	Tunnel policies
+o	Overlay configurations
+o	Traceroute results
+  </pre>
+</div></body>
+</html>

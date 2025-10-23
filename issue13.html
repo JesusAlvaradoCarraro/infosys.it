@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>13. Tunnel fails due to custom config</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>13. Tunnel fails due to custom config</h1>
+  <h2>Cause</h2>
+  <p>Overly strict parameters</p>
+  <h2>Solution</h2>
+  <p>Use default settings unless exceptions are justified</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify the Failed Tunnel
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Tunnels.
+•	Locate the tunnel showing failure or not established.
+•	Note the source and destination appliances, and any error messages.
+Step 2: Review Custom Configuration
+•	Go to Configuration > Deployment > Appliances.
+•	Select the affected appliance and inspect: 
+o	Tunnel parameters (e.g., MTU, encryption settings, keepalive timers)
+o	Advanced settings that differ from defaults
+•	Compare with default configuration templates.
+Step 3: Check Compatibility Between Peers
+•	Ensure both tunnel endpoints have matching parameters: 
+o	Encryption method
+o	Authentication settings
+o	MTU size
+o	Tunnel keepalive intervals
+•	Mismatches can prevent tunnel negotiation.
+Step 4: Validate Tunnel Policy
+•	Navigate to Configuration > Deployment > Tunnel Policies.
+•	Confirm that the policy allows tunnel formation between the two appliances.
+•	Check for any custom rules that override default behavior.
+Step 5: Revert to Default Settings (if justified)
+•	If custom settings are not required by business or security policy: 
+o	Revert tunnel configuration to default values.
+o	Use Orchestrator templates or manually reset parameters.
+•	Save and apply the changes.
+Step 6: Restart Tunnel Negotiation
+•	From Orchestrator or CLI: 
+tunnel restart
+Show more lines: 
+•	Alternatively, disable and re-enable the WAN interface to trigger renegotiation.
+Step 7: Verify Tunnel Establishment
+•	Return to Monitor > Tunnels.
+•	Confirm the tunnel is now Established.
+•	Check metrics like latency, jitter, and packet loss.
+Step 8: Justify and Document Exceptions
+•	If custom config is required: 
+o	Document the business or technical justification.
+o	Ensure both ends are configured consistently.
+o	Record the change in your network change log.
+Step 9: Monitor and Audit
+•	Set up alerts for tunnel failures.
+•	Periodically audit tunnel configurations to ensure alignment with best practices.
+  </pre>
+</div>
+</body>
+</html>

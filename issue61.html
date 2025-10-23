@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>61. Underlay Tunnel Failures</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+    .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+    pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+    h1{color:#0b5cff}
+  </style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>61. Underlay Tunnel Failures</h1>
+  <h2>Cause</h2>
+  <p>ISP instability, NAT/firewall interference</p>
+  <h2>Solution</h2>
+  <p>Use multiple ISPs, switch to UDP mode, disable IPsec anti-replay window</p>
+  <h2>Step-by-Step Troubleshooting</h2>
+  <pre>
+Step 1: Confirm Tunnel Failure Symptoms
+•	In Unity Orchestrator or CLI: 
+show tunnels
+show tunnel statistics
+•	Look for: 
+o	Frequent tunnel drops
+o	High packet loss or latency
+o	Tunnel state flapping
+
+Step 2: Test Underlay Connectivity
+•	Ping remote peer IP: 
+ping &lt;remote-peer-ip&gt;
+•	If intermittent: 
+o	Check ISP stability
+o	Validate routing and gateway settings
+
+Step 3: Use Multiple ISPs for Redundancy
+•	Configure multiple WAN interfaces with different ISPs
+•	Use Business Intent Overlays to prioritize stable paths
+•	Enable Dynamic Path Control (DPC) to reroute traffic during instability
+
+Step 4: Switch Tunnel Mode to IPsec over UDP
+•	Enable IPsec UDP encapsulation (UDP 500/4500)
+•	NAT-friendly; avoids ESP interference
+
+Step 5: Disable IPsec Anti-Replay Window (if needed)
+•	From CLI: 
+configure terminal
+ipsec anti-replay disable
+
+Step 6: Check Firewall and NAT Rules
+•	Ensure ports UDP 500, 4500, 41641 are open
+•	Avoid double NAT; ensure 1:1 NAT mappings
+
+Step 7: Monitor Tunnel Stability
+•	Use Orchestrator’s Live View and Alerts
+•	Confirm tunnel uptime and performance metrics
+
+Step 8: Update Firmware
+•	Ensure appliances run latest stable version
+
+Step 9: Document Configuration
+•	Record tunnel mode, ISP details, NAT/firewall settings, firmware version
+  </pre>
+</div>
+</body>
+</html>
+

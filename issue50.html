@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50. DNS Resolution Failures – Device unable to reach Orchestrator or cloud services</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+<a class="back" href="index.html">← Back to Index</a>
+<h1>50. DNS Resolution Failures – Device unable to reach Orchestrator or cloud services</h1>
+<h2>Cause</h2>
+<p>Incorrect DNS settings or unreachable DNS servers</p>
+<h2>Solution</h2>
+<p>Use reliable DNS servers and test resolution from CLI</p>
+<h2>Step-by-Step Troubleshooting Process</h2>
+<pre>
+🌐 Step-by-Step Troubleshooting: DNS Resolution Failures
+Step 1: Confirm DNS Resolution Failure
+•	From the appliance CLI: 
+ping &lt;orchestrator-FQDN&gt;
+nslookup &lt;orchestrator-FQDN&gt;
+Show more lines
+•	If resolution fails but IP ping works, DNS is the issue.
+Step 2: Check Current DNS Settings
+•	Run the next: 
+show dns
+Show more lines
+•	Confirm: 
+o	Primary and secondary DNS servers are configured
+o	DNS domain suffix is correct (if needed)
+Step 3: Test DNS Server Reachability
+•	Ping DNS servers: 
+ping &lt;dns-server-ip&gt;
+Show more lines
+•	If unreachable: 
+o	Check routing and gateway settings
+o	Validate firewall rules
+Step 4: Use Reliable DNS Servers
+•	Recommended: 
+o	Google DNS: 8.8.8.8, 8.8.4.4
+o	Cloudflare DNS: 1.1.1.1, 1.0.0.1
+•	Update DNS settings: 
+configure terminal
+dns primary 8.8.8.8
+dns secondary 8.8.4.4
+Show more lines
+Step 5: Restart DNS Service or Appliance
+•	Restart DNS resolver (if supported) or reboot appliance: 
+system restart
+Show more lines
+Step 6: Retest DNS Resolution
+•	Run the next: 
+nslookup &lt;orchestrator-FQDN&gt;
+ping &lt;orchestrator-FQDN&gt;
+Show more lines
+•	Confirm successful resolution and connectivity
+Step 7: Monitor Logs
+•	Check the next command: 
+show log dns
+Show more lines
+•	Look for resolution errors, timeouts, or misconfigurations
+Step 8: Document Configuration
+•	Record: 
+o	DNS server IPs
+o	Resolution test results
+o	Any changes made
+</pre>
+</div>
+</body>
+</html>

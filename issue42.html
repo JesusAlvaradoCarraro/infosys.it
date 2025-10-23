@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42. Licensing or Activation Failures</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724}
+.card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none}
+pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap}
+h1{color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>42. Licensing or Activation Failures – Device does not activate or shows as unlicensed</h1>
+  <h2>Cause</h2>
+  <p>Orchestrator not properly synced with licensing server; Device serial number not registered</p>
+  <h2>Solution</h2>
+  <p>Confirm license status in Orchestrator and ensure device is added correctly</p>
+  <h2>Step-by-Step Troubleshooting: Licensing or Activation Failures</h2>
+  <pre>
+Step 1: Confirm Licensing Status
+•	In Unity Orchestrator: 
+o	Go to Administration → Licensing
+o	Check: 
+	License type (subscription or perpetual)
+	Expiration date
+	Number of licensed appliances vs. deployed
+Step 2: Verify Appliance Registration
+•	Ensure the appliance: 
+o	Is added to Orchestrator
+o	Has a valid serial number
+o	Is not duplicated or misconfigured
+Step 3: Check Orchestrator Sync with Licensing Server
+•	Confirm Orchestrator has internet access to reach Silver Peak’s licensing server.
+•	From CLI or Orchestrator: 
+ping licensing.silver-peak.com
+
+•	If unreachable: 
+o	Check DNS and gateway settings
+o	Validate firewall rules (allow outbound HTTPS)
+Step 4: Re-sync Licensing
+•	In Orchestrator: 
+o	Click “Sync Now” under Licensing
+o	Monitor for successful sync confirmation
+Step 5: Validate Appliance Activation
+•	On the appliance CLI: 
+show license
+•	Confirm: 
+o	License is applied
+o	Activation status is “Licensed”
+Step 6: Reapply License if Needed
+•	If license is missing or invalid: 
+o	Remove and re-add the appliance in Orchestrator
+o	Re-enter serial number and activation key (if manual)
+o	Retry sync
+Step 7: Check for Licensing Errors in Logs
+•	In Orchestrator or CLI: 
+show log license
+•	Look for: 
+o	Activation failures
+o	Server communication errors
+o	Serial number mismatches
+Step 8: Contact Silver Peak Support if Unresolved
+•	Provide: 
+o	Appliance serial number
+o	Licensing screenshot
+o	Logs from Orchestrator and appliance
+Step 9: Document Licensing Status
+•	Record: 
+o	License type and expiration
+o	Appliance serial numbers
+o	Sync timestamps and any errors
+  </pre>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>18. Internal subnets not routing</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>18. Internal subnets not routing</h1>
+  <h2>Cause</h2>
+  <p>Missing dynamic protocol or bad static routes</p>
+  <h2>Solution</h2>
+  <p>Add or correct static routes, verify subnet visibility</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify Unreachable Subnets
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Flows or Monitor > Routes.
+•	Locate traffic destined for internal subnets that is being dropped or misrouted.
+•	Note the source appliance, destination subnet, and routing path.
+Step 2: Check Routing Table
+•	On the affected appliance, run in the command line: 
+show ip route
+Show more lines: 
+•	Confirm whether the missing subnet is present.
+•	If not, determine whether it should be learned via: 
+o	Static route
+o	OSPF
+o	BGP
+Step 3: Validate Static Routes
+•	Go to Configuration > Deployment > Appliances > Routing.
+•	Review static route entries: 
+o	Destination subnet
+o	Next-hop IP
+o	Interface
+•	Ensure the route is correctly defined and reachable.
+Step 4: Check Dynamic Routing Protocols
+•	If using OSPF or BGP: 
+o	Go to Configuration > Deployment > Routing Protocols.
+o	Confirm: 
+	Protocol is enabled
+	Neighbor relationships are established
+	Networks are advertised
+•	Use CLI to verify: 
+show ospf neighbor
+show bgp summary
+show ip route ospf
+show ip route bgp
+Step 5: Add or Correct Routes
+•	If static routing is preferred: 
+o	Add the missing route manually: 
+ip route <destination subnet> <next-hop IP>
+
+Show more lines
+o	Or configure via Orchestrator under Routing > Static Routes
+•	If dynamic routing is preferred: 
+o	Ensure the subnet is included in the network statement (OSPF)
+o	Or properly advertised (BGP)
+Step 6: Verify Subnet Visibility Across Appliances
+•	On peer appliances, run in the command line: 
+show ip route
+Show more lines:
+•	Confirm the subnet is visible and reachable.
+•	Use ping or traceroute to test connectivity.
+Step 7: Monitor Flow Restoration
+•	Return to Monitor > Flows.
+•	Confirm that traffic to the internal subnet is now flowing.
+•	Check for latency, jitter, and packet loss.
+Step 8: Document and Audit
+•	Record the routing change in your network change log.
+•	Periodically audit: 
+o	Static route tables
+o	OSPF/BGP configurations
+o	Routing convergence times
+  </pre>
+</div>
+</body>
+</html>

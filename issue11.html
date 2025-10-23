@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11. One-way traffic flow</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} .card{max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} a.back{display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} pre{background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} h1{color:#0b5cff}</style></head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>11. One-way traffic flow</h1>
+  <h2>Cause</h2>
+  <p>Misconfigured ACLs or asymmetric routing</p>
+  <h2>Solution</h2>
+  <p>Check policies and overlay settings</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Identify the Affected Flow
+•	Log into Silver Peak Orchestrator.
+•	Navigate to Monitor > Flows.
+•	Locate the flow showing one-way traffic (e.g., packets sent but not received).
+•	Note the source and destination IPs, application, and path.
+Step 2: Check ACLs (Access Control Lists)
+•	Go to Configuration > Deployment > Security Policies or Firewall Rules.
+•	Review ACLs applied to: 
+o	LAN interfaces
+o	WAN interfaces
+o	Tunnel interfaces
+•	Look for: 
+o	Rules that block return traffic
+o	Unidirectional rules (e.g., allow outbound but not inbound)
+o	Implicit denies at the end of rule sets
+Step 3: Validate Routing Symmetry
+•	Use traceroute from both ends of the flow: 
+traceroute <destination IP>
+Show more lines:
+o	Confirm that forward and return paths are symmetric.
+o	If return traffic takes a different path, it may bypass the tunnel or be dropped.
+Step 4: Review Overlay and Path Control Settings
+•	Go to Configuration > Deployment > Business Intent Overlays (BIOs).
+•	Check: 
+o	Path preferences (e.g., MPLS vs. Internet)
+o	Failover rules
+o	Policy-based routing
+•	Ensure the overlay allows bidirectional traffic for the application or subnet.
+Step 5: Inspect Tunnel Policies
+•	Navigate to Configuration > Deployment > Tunnel Policies.
+•	Confirm that tunnels are allowed between the relevant appliances.
+•	Check for any exceptions or exclusions that might block return traffic.
+Step 6: Check Appliance Interface Configuration
+•	Go to Monitor > Interfaces.
+•	Verify that: 
+o	LAN interfaces are correctly configured and reachable.
+o	WAN interfaces are up and mapped to correct labels.
+o	Routing tables include return paths to the source IP.
+Step 7: Test with Packet Capture
+•	Use Orchestrator > Tools > Packet Capture on both ends.
+•	Capture traffic for the affected flow.
+•	Confirm whether return packets are: 
+o	Received but dropped
+o	Not arriving at all
+o	Routed incorrectly
+Step 8: Adjust ACLs or Routing
+•	If ACLs are blocking return traffic: 
+o	Modify rules to allow bidirectional communication.
+•	If routing is asymmetric: 
+o	Adjust static routes or dynamic routing protocols to ensure symmetry.
+o	Use policy-based routing if needed to enforce tunnel usage.
+Step 9: Validate Flow Restoration
+•	Return to Monitor > Flows.
+•	Confirm that traffic is now flowing in both directions.
+•	Check for latency, jitter, and packet loss to ensure performance.
+Step 10: Document and Monitor
+•	Record the changes in your network change log.
+•	Set up alerts for asymmetric routing or ACL violations.
+•	Periodically audit routing tables and ACLs across appliances.
+  </pre>
+</div>
+</body>
+</html>

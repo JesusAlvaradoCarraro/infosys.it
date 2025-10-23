@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>33. Performance issues (mixed)</title>
+<style>
+body {font-family:Arial,Helvetica,sans-serif;background:#f9fafb;margin:0;padding:20px;color:#0f1724} 
+.card {max-width:900px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)} 
+a.back {display:inline-block;padding:8px 12px;background:#0b5cff;color:#fff;border-radius:8px;text-decoration:none} 
+pre {background:#f1f5f9;padding:10px;border-radius:8px;white-space:pre-wrap} 
+h1 {color:#0b5cff}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="back" href="index.html">← Back to Index</a>
+  <h1>33. Performance issues (mixed)</h1>
+  <h2>Cause</h2>
+  <p>Bandwidth, Boost, and asymmetry problems</p>
+  <h2>Solution</h2>
+  <p>Tweak settings and monitor health metrics</p>
+  <h2>Step-by-Step Troubleshooting Process</h2>
+  <pre>
+Step 1: Validate Physical and Logical Connectivity
+•	Ensure all EdgeConnect appliances are online and reachable.
+•	Check physical interfaces for errors or flapping.
+•	Confirm tunnels are up and stable between sites.
+Step 2: Monitor Bandwidth Utilization
+•	Use Unity Orchestrator to inspect real-time and historical bandwidth usage.
+•	Identify links with high utilization or congestion.
+•	Look for signs of packet loss or jitter on specific paths.
+Step 3: Check for Asymmetry in Traffic Flow
+•	Use flow monitoring tools to verify that traffic is symmetric (same path for forward and return).
+•	If asymmetry is detected: 
+o	Review Dynamic Path Control (DPC) settings.
+o	Ensure routing policies and path conditioning are correctly applied.
+Step 4: Review Boost Configuration
+•	In Unity Orchestrator, verify if Boost is enabled for relevant applications/sites.
+•	Check: 
+o	TCP acceleration settings (Window Scaling, Selective ACK, etc.)
+o	CIFS optimizations (read-ahead, write-behind)
+•	If Boost is not enabled and latency is high, consider activating it for affected flows.
+Step 5: Analyze Application Performance Metrics
+•	Use Orchestrator’s App Performance dashboard to identify slow applications.
+•	Correlate poor performance with WAN path metrics (latency, loss, jitter).
+Step 6: Inspect QoS and Traffic Prioritization Policies
+•	Ensure critical applications are prioritized correctly.
+•	Validate that QoS policies are not misconfigured or overly restrictive.
+Step 7: Adjust Path Conditioning and DPC Settings
+•	Tune Forward Error Correction (FEC) and Jitter Buffering if needed.
+•	Modify DPC thresholds to better handle fluctuating link conditions.
+Step 8: Review Firmware and Software Versions
+•	Ensure EdgeConnect appliances and Orchestrator are running the latest stable versions.
+•	Apply updates if performance-related bugs are known in current versions.
+Step 9: Test and Monitor
+•	After changes, monitor: 
+o	Link health
+o	Application performance
+o	Boost effectiveness
+•	Use Orchestrator’s alerting and reporting tools to track improvements or regressions.
+  </pre>
+</div>
+</body>
+</html>
